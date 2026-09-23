@@ -28,6 +28,7 @@ import {
   Eye,
   Maximize2,
   X,
+  Pencil,
 } from "lucide-react";
 import api, { apiError } from "../api/client.js";
 import ResumePreview, { TEMPLATES, ACCENTS } from "../components/templates/index.jsx";
@@ -54,6 +55,7 @@ export default function Builder() {
   const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [zoom, setZoom] = useState(0.7);
   const [fullPreview, setFullPreview] = useState(false);
+  const [mobileTab, setMobileTab] = useState("edit"); // "edit" | "preview"
   const skipSave = useRef(true);
   const fileInputRef = useRef(null);
 
@@ -397,9 +399,25 @@ export default function Builder() {
         </div>
       )}
 
+      {/* Mobile Tab Switcher (Visible only on <= 960px) */}
+      <div className="builder-mobile-tabs">
+        <button
+          className={`builder-tab-btn ${mobileTab === "edit" ? "active" : ""}`}
+          onClick={() => setMobileTab("edit")}
+        >
+          <Pencil size={14} /> Edit Form
+        </button>
+        <button
+          className={`builder-tab-btn ${mobileTab === "preview" ? "active" : ""}`}
+          onClick={() => setMobileTab("preview")}
+        >
+          <Eye size={14} /> Live Preview ({liveStats.score}%)
+        </button>
+      </div>
+
       <div className="builder-body">
         {/* ---------------- Editor ---------------- */}
-        <div className="editor-scroll-panel">
+        <div className={`editor-scroll-panel ${mobileTab === "edit" ? "mobile-active" : "mobile-hidden"}`}>
           {/* Personal */}
           <Section icon={User} title="Personal details">
             <div className="grid-2">
@@ -864,7 +882,7 @@ export default function Builder() {
         </div>
 
         {/* ---------------- Preview ---------------- */}
-        <div className="preview-sticky-panel">
+        <div className={`preview-sticky-panel ${mobileTab === "preview" ? "mobile-active" : "mobile-hidden"}`}>
           <div className="preview-controls">
             <div className="row" style={{ gap: 12, flexWrap: "wrap" }}>
               <span className="pv-label">
@@ -962,6 +980,19 @@ export default function Builder() {
           </div>
         </div>
       </div>
+
+      {/* Mobile Floating Action Button to Switch to Preview */}
+      {mobileTab === "edit" && (
+        <button
+          className="mobile-preview-fab"
+          onClick={() => setMobileTab("preview")}
+          title="View Live Resume Preview"
+        >
+          <Eye size={16} />
+          <span>Preview PDF</span>
+          <span className="fab-score-tag">{liveStats.score}%</span>
+        </button>
+      )}
 
       {/* Fullscreen Preview Modal */}
       {fullPreview && (
