@@ -25,9 +25,7 @@ export default function ForgotPassword() {
     try {
       const res = await api.post("/auth/forgot-password", { email: email.trim() });
       toast.success(res.data.message || "6-digit OTP sent to your email!");
-      if (res.data.otp) {
-        setOtp(res.data.otp);
-      }
+      setOtp(""); // Keep input empty so user enters code manually
       setStep(2);
     } catch (err) {
       toast.error(apiError(err, "Failed to send OTP code"));

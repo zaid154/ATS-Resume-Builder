@@ -113,7 +113,6 @@ export const forgotPassword = asyncHandler(async (req, res) => {
   res.status(200).json({
     message: "6-digit OTP code sent to your email!",
     email: user.email,
-    otp: emailResult?.simulated ? otp : undefined,
   });
 });
 
