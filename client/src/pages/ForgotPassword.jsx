@@ -147,16 +147,17 @@ export default function ForgotPassword() {
                     borderRadius: "12px",
                     background: "var(--bg-subtle)",
                     border: "1px solid var(--border-light)",
-                    fontSize: "1.15rem",
+                    fontSize: "1.2rem",
                     fontWeight: 700,
-                    letterSpacing: "4px",
+                    letterSpacing: "6px",
                   }}
                   type="text"
                   maxLength={6}
+                  autoFocus
                   required
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
-                  placeholder="123456"
+                  placeholder="••••••"
                 />
               </div>
             </div>
