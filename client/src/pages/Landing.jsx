@@ -275,22 +275,8 @@ export default function Landing() {
       </section>
 
       {/* 5. CAREER GROWTH & GREEN SIGNAL SECTION */}
-      <section style={{ maxWidth: "1200px", margin: "0 auto 100px", padding: "0 24px" }}>
-        <div
-          style={{
-            background: "linear-gradient(135deg, #1E3314 0%, #2A461E 100%)",
-            borderRadius: "28px",
-            padding: "48px 40px",
-            color: "#FFFFFF",
-            display: "grid",
-            gridTemplateColumns: "1.2fr 1fr",
-            gap: "36px",
-            alignItems: "center",
-            boxShadow: "0 12px 36px rgba(30, 51, 20, 0.15)",
-            overflow: "hidden",
-            position: "relative",
-          }}
-        >
+      <section style={{ maxWidth: "1200px", margin: "0 auto clamp(40px, 8vw, 100px)", padding: "0 20px" }}>
+        <div className="area-career-banner" style={{ position: "relative" }}>
           <div>
             <div
               style={{

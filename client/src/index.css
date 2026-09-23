@@ -243,8 +243,8 @@ h1, h2, h3, h4, h5, h6 {
   top: 0;
   z-index: 100;
   width: 100%;
-  padding: 14px 20px;
-  background: rgba(255, 255, 255, 0.92);
+  padding: 12px 18px;
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border-light);
@@ -256,7 +256,7 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
 
 .area-logo {
@@ -310,12 +310,13 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-sans);
   font-size: 0.84rem;
   font-weight: 600;
-  padding: 10px 22px;
+  padding: 9px 20px;
   border-radius: 9999px;
   text-decoration: none;
   transition: all 0.2s ease;
   border: none;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .btn-area-cta:hover {
@@ -323,11 +324,48 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(-1px);
 }
 
+@media (max-width: 600px) {
+  .area-header-wrapper {
+    padding: 10px 14px;
+  }
+  .area-header {
+    gap: 8px;
+  }
+  .area-create-btn {
+    padding: 7px 13px !important;
+    font-size: 0.78rem !important;
+  }
+  .area-signin-btn {
+    padding: 6px 8px !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+@media (max-width: 440px) {
+  .area-create-btn span {
+    display: none;
+  }
+  .area-create-btn::after {
+    content: "Create";
+  }
+  .area-create-btn {
+    padding: 6px 11px !important;
+    font-size: 0.76rem !important;
+  }
+}
+
 /* ---------- Area-Style Hero Section ---------- */
 .area-hero {
   max-width: 1200px;
-  margin: 60px auto 40px;
-  padding: 0 24px;
+  margin: 48px auto 32px;
+  padding: 0 20px;
+}
+
+@media (max-width: 640px) {
+  .area-hero {
+    margin: 28px auto 20px;
+    padding: 0 16px;
+  }
 }
 
 .area-eyebrow {
@@ -348,47 +386,62 @@ h1, h2, h3, h4, h5, h6 {
 
 .area-hero h1 {
   font-family: var(--font-serif);
-  font-size: clamp(3rem, 6vw, 4.8rem);
+  font-size: clamp(2.3rem, 7.5vw, 4.8rem);
   font-weight: 400;
   color: var(--text-heading);
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -0.02em;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+  word-break: break-word;
 }
 
 .area-hero .lead {
   font-family: var(--font-sans);
-  font-size: 1.15rem;
+  font-size: clamp(0.95rem, 3.8vw, 1.15rem);
   color: var(--text-muted);
   line-height: 1.6;
   max-width: 650px;
-  margin-bottom: 48px;
+  margin-bottom: 36px;
 }
 
 /* ---------- 4-Column Minimal Feature Row ---------- */
 .area-features-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
-  padding-top: 36px;
+  gap: 28px;
+  padding-top: 32px;
   border-top: 1px solid var(--border-light);
-  margin-bottom: 48px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 960px) {
+  .area-features-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 540px) {
+  .area-features-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
 }
 
 .area-feature-col {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .area-feat-icon {
   color: #2D5016; /* Lush botanical green icon */
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .area-feature-col h3 {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   font-weight: 600;
   color: var(--text-heading);
   margin: 0;
@@ -405,14 +458,20 @@ h1, h2, h3, h4, h5, h6 {
 /* ---------- Panoramic Rounded Image Box ---------- */
 .area-panoramic-box {
   max-width: 1200px;
-  margin: 0 auto 100px;
-  padding: 0 24px;
+  margin: 0 auto clamp(36px, 7vw, 100px);
+  padding: 0 20px;
+}
+
+@media (max-width: 640px) {
+  .area-panoramic-box {
+    padding: 0 16px;
+  }
 }
 
 .area-panoramic-img {
   width: 100%;
-  height: 440px;
-  border-radius: 28px;
+  height: clamp(200px, 45vw, 440px);
+  border-radius: clamp(16px, 3vw, 28px);
   object-fit: cover;
   display: block;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
@@ -421,17 +480,24 @@ h1, h2, h3, h4, h5, h6 {
 /* ---------- Split Section ("See the Big Picture") ---------- */
 .area-split-section {
   max-width: 1200px;
-  margin: 0 auto 120px;
-  padding: 0 24px;
+  margin: 0 auto clamp(40px, 8vw, 120px);
+  padding: 0 20px;
   display: grid;
   grid-template-columns: 1.1fr 1fr;
-  gap: 64px;
+  gap: clamp(32px, 5vw, 64px);
   align-items: center;
+}
+
+@media (max-width: 860px) {
+  .area-split-section {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
 }
 
 .area-split-left h2 {
   font-family: var(--font-serif);
-  font-size: 3.2rem;
+  font-size: clamp(2rem, 6vw, 3.2rem);
   font-weight: 400;
   color: var(--text-heading);
   margin-bottom: 16px;
@@ -440,23 +506,23 @@ h1, h2, h3, h4, h5, h6 {
 
 .area-split-left .sub {
   font-family: var(--font-sans);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   color: var(--text-muted);
   line-height: 1.65;
-  margin-bottom: 36px;
+  margin-bottom: 32px;
 }
 
 .area-numbered-list {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  margin-bottom: 40px;
+  gap: 18px;
+  margin-bottom: 36px;
 }
 
 .area-num-item {
   display: flex;
   align-items: baseline;
-  gap: 20px;
+  gap: 16px;
   font-family: var(--font-sans);
   font-size: 0.95rem;
   color: var(--text-body);
@@ -478,9 +544,9 @@ h1, h2, h3, h4, h5, h6 {
 
 .area-beige-card {
   background: #E5DCD1; /* Exact warm sand tone from Area reference */
-  border-radius: 32px;
-  height: 480px;
-  padding: 32px;
+  border-radius: clamp(18px, 3.5vw, 32px);
+  height: clamp(260px, 55vw, 480px);
+  padding: clamp(14px, 3vw, 32px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -512,17 +578,38 @@ h1, h2, h3, h4, h5, h6 {
   color: #ffffff;
 }
 
+/* ---------- Responsive Career Banner ---------- */
+.area-career-banner {
+  background: linear-gradient(135deg, #1E3314 0%, #2A461E 100%);
+  border-radius: clamp(20px, 3vw, 28px);
+  padding: clamp(28px, 5vw, 48px) clamp(20px, 4vw, 40px);
+  color: #FFFFFF;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+  align-items: center;
+  box-shadow: 0 12px 36px rgba(30, 51, 20, 0.15);
+  overflow: hidden;
+}
+
+@media (max-width: 860px) {
+  .area-career-banner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
 /* ---------- Specs / Comparison Table Section ---------- */
 .area-table-section {
   max-width: 1200px;
-  margin: 0 auto 120px;
-  padding: 0 24px;
+  margin: 0 auto clamp(40px, 8vw, 120px);
+  padding: 0 20px;
   text-align: center;
 }
 
 .area-table-section h2 {
   font-family: var(--font-serif);
-  font-size: 3.2rem;
+  font-size: clamp(2rem, 6vw, 3.2rem);
   font-weight: 400;
   color: var(--text-heading);
   margin: 12px 0 16px;
@@ -530,24 +617,31 @@ h1, h2, h3, h4, h5, h6 {
 
 .area-table-section .sub {
   font-family: var(--font-sans);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   color: var(--text-muted);
   max-width: 600px;
-  margin: 0 auto 36px;
+  margin: 0 auto 32px;
 }
 
 .area-comparison-grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 24px;
-  margin-top: 48px;
+  gap: 20px;
+  margin-top: 36px;
   text-align: left;
+}
+
+@media (max-width: 860px) {
+  .area-comparison-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 }
 
 .area-comp-col {
   border: 1px solid var(--border-light);
   border-radius: 20px;
-  padding: 32px 28px;
+  padding: clamp(22px, 4vw, 32px) clamp(18px, 3vw, 28px);
   background: var(--bg-surface);
 }
 
@@ -559,18 +653,18 @@ h1, h2, h3, h4, h5, h6 {
 
 .area-comp-title {
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   font-weight: 600;
   color: var(--text-heading);
-  margin-bottom: 24px;
-  padding-bottom: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--border-light);
 }
 
 .area-comp-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .area-comp-item {
@@ -594,18 +688,25 @@ h1, h2, h3, h4, h5, h6 {
 /* ---------- Testimonial Split Section ---------- */
 .area-testimonial-split {
   max-width: 1200px;
-  margin: 0 auto 120px;
-  padding: 0 24px;
+  margin: 0 auto clamp(40px, 8vw, 120px);
+  padding: 0 20px;
   display: grid;
   grid-template-columns: 1fr 1.2fr;
-  gap: 64px;
+  gap: clamp(28px, 5vw, 64px);
   align-items: center;
+}
+
+@media (max-width: 860px) {
+  .area-testimonial-split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
 }
 
 .area-zen-img-box {
   width: 100%;
-  height: 480px;
-  border-radius: 28px;
+  height: clamp(240px, 50vw, 480px);
+  border-radius: clamp(18px, 3vw, 28px);
   overflow: hidden;
   background: #e9e3da;
 }
@@ -618,11 +719,11 @@ h1, h2, h3, h4, h5, h6 {
 
 .area-quote-text {
   font-family: var(--font-serif);
-  font-size: 2.2rem;
+  font-size: clamp(1.3rem, 4.5vw, 2.2rem);
   font-weight: 300;
   line-height: 1.35;
   color: var(--text-heading);
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
 .area-quote-author {
@@ -641,20 +742,22 @@ h1, h2, h3, h4, h5, h6 {
 /* ---------- 3-Step Success Grid ("Map Your Success") ---------- */
 .area-steps-section {
   max-width: 1200px;
-  margin: 0 auto 120px;
-  padding: 0 24px;
+  margin: 0 auto clamp(40px, 8vw, 120px);
+  padding: 0 20px;
 }
 
 .area-steps-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: 48px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 .area-steps-header h2 {
   font-family: var(--font-serif);
-  font-size: 3.2rem;
+  font-size: clamp(2rem, 6vw, 3.2rem);
   font-weight: 400;
   color: var(--text-heading);
   margin: 0;
@@ -663,26 +766,33 @@ h1, h2, h3, h4, h5, h6 {
 .area-steps-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
+  gap: 32px;
   border-top: 1px solid var(--border-light);
-  padding-top: 48px;
+  padding-top: 36px;
+}
+
+@media (max-width: 860px) {
+  .area-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
 }
 
 .area-step-card .step-num {
   font-family: var(--font-serif);
-  font-size: 3.5rem;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
   color: #929a88; /* Olive grey from reference */
   line-height: 1;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   font-weight: 300;
 }
 
 .area-step-card h3 {
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 600;
   color: var(--text-heading);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .area-step-card p {
@@ -695,25 +805,25 @@ h1, h2, h3, h4, h5, h6 {
 /* ---------- Connect / CTA Section ---------- */
 .area-connect-section {
   max-width: 1200px;
-  margin: 0 auto 80px;
-  padding: 0 24px;
+  margin: 0 auto clamp(40px, 8vw, 80px);
+  padding: 0 20px;
   text-align: center;
 }
 
 .area-connect-section h2 {
   font-family: var(--font-serif);
-  font-size: 3.5rem;
+  font-size: clamp(2.2rem, 7vw, 3.5rem);
   font-weight: 400;
   color: var(--text-heading);
-  margin: 36px 0 16px;
+  margin: 24px 0 14px;
 }
 
 .area-connect-section p {
   font-family: var(--font-sans);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   color: var(--text-muted);
   max-width: 540px;
-  margin: 0 auto 36px;
+  margin: 0 auto 32px;
 }
 
 /* ---------- Minimalist Area Footer ---------- */
@@ -722,7 +832,7 @@ h1, h2, h3, h4, h5, h6 {
   background: #FFFFFF;
   border-top: 1px solid var(--border-light);
   margin-top: auto;
-  padding: 44px 20px 36px;
+  padding: clamp(32px, 5vw, 44px) 20px clamp(24px, 4vw, 36px);
 }
 
 .area-footer-inner {
@@ -735,6 +845,14 @@ h1, h2, h3, h4, h5, h6 {
   gap: 24px;
 }
 
+@media (max-width: 640px) {
+  .area-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+}
+
 .area-footer-brand {
   display: flex;
   flex-direction: column;
@@ -743,7 +861,7 @@ h1, h2, h3, h4, h5, h6 {
 .area-footer-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
   flex-wrap: wrap;
 }
 

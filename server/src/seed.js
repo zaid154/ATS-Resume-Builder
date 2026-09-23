@@ -27,7 +27,7 @@ async function seedDatabase() {
     const adminUser = await User.create({
       name: "Mohd Zaid (Admin)",
       email: "zaidm1323@gmail.com",
-      password: "password123",
+      password: "123456",
       role: "admin",
     });
     console.log(`👤 Admin created: ${adminUser.email} (ID: ${adminUser._id})`);
@@ -159,7 +159,7 @@ async function seedDatabase() {
     console.log("🎉 Seeding done!");
     console.log("==========================================");
     console.log("Logins ready for testing:");
-    console.log("1. Admin: zaidm1323@gmail.com / password123");
+    console.log("1. Admin: zaidm1323@gmail.com / 123456");
     console.log("2. User:  demo@example.com / password123");
     console.log("==========================================");
 

@@ -118,7 +118,7 @@ export default function Navbar() {
         </nav>
 
         {/* Right Action Area */}
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "clamp(6px, 2vw, 12px)" }}>
           {/* Theme toggle */}
           {allowThemeToggle && (
             <button
@@ -126,8 +126,8 @@ export default function Navbar() {
               onClick={toggleTheme}
               title={theme === "dark" ? "Light Mode" : "Dark Mode"}
               style={{
-                width: 36,
-                height: 36,
+                width: 32,
+                height: 32,
                 borderRadius: "50%",
                 border: "1px solid var(--border-light)",
                 background: "var(--bg-surface)",
@@ -137,9 +137,10 @@ export default function Navbar() {
                 alignItems: "center",
                 justifyContent: "center",
                 transition: "all 0.2s ease",
+                flexShrink: 0,
               }}
             >
-              {theme === "dark" ? <Sun size={16} color="#d4af37" /> : <Moon size={16} color="var(--primary)" />}
+              {theme === "dark" ? <Sun size={15} color="#d4af37" /> : <Moon size={15} color="var(--primary)" />}
             </button>
           )}
 
@@ -152,7 +153,7 @@ export default function Navbar() {
                 position: "relative",
                 cursor: "pointer",
                 borderRadius: "9999px",
-                padding: "5px 14px 5px 6px",
+                padding: "5px 12px 5px 6px",
                 display: "flex",
                 alignItems: "center",
                 gap: "8px",
@@ -163,7 +164,7 @@ export default function Navbar() {
               <span className="avatar-dot" style={{ borderRadius: "50%", background: "var(--primary)", width: 28, height: 28, display: "grid", placeItems: "center", color: "#fff", fontSize: "0.75rem", fontWeight: 700 }}>
                 {userInitials}
               </span>
-              <span className="user-name" style={{ fontWeight: 600, fontSize: "0.88rem" }}>{user.name}</span>
+              <span className="user-name" style={{ fontWeight: 600, fontSize: "0.85rem" }}>{user.name}</span>
               
               {dropdownOpen && (
                 <div 
@@ -226,22 +227,24 @@ export default function Navbar() {
               )}
             </div>
           ) : (
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "clamp(6px, 1.5vw, 10px)" }}>
               <Link
                 to="/login"
+                className="area-signin-btn"
                 style={{
                   fontFamily: "var(--font-sans)",
-                  fontSize: "0.88rem",
+                  fontSize: "0.85rem",
                   fontWeight: 600,
                   color: "var(--text-heading)",
-                  padding: "8px 14px",
-                  textDecoration: "none"
+                  padding: "6px 10px",
+                  textDecoration: "none",
+                  whiteSpace: "nowrap"
                 }}
               >
                 Sign In
               </Link>
-              <Link to="/register" className="btn-area-cta">
-                Create Resume <ArrowUpRight size={14} />
+              <Link to="/register" className="btn-area-cta area-create-btn">
+                <span>Create Resume</span> <ArrowUpRight size={14} />
               </Link>
             </div>
           )}
