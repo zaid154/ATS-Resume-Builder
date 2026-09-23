@@ -244,7 +244,9 @@ export default function Navbar() {
                 Sign In
               </Link>
               <Link to="/register" className="btn-area-cta area-create-btn">
-                <span>Create Resume</span> <ArrowUpRight size={14} />
+                <span className="cta-full-label">Create Resume</span>
+                <span className="cta-short-label">Create</span>
+                <ArrowUpRight size={13} />
               </Link>
             </div>
           )}
