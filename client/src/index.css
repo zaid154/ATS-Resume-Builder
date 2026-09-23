@@ -2499,6 +2499,11 @@ select.input:focus {
     grid-template-columns: 1fr;
   }
 }
+@media (max-width: 600px) {
+  .container {
+    padding: 20px 14px 60px;
+  }
+}
 @media (max-width: 560px) {
   .grid-2, .template-picker {
     grid-template-columns: 1fr 1fr;

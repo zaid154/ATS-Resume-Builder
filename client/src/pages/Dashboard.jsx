@@ -356,11 +356,12 @@ export default function Dashboard() {
 
       {/* Search Input */}
       {resumes.length > 0 && (
-        <div className="search-wrap" style={{ marginBottom: "28px" }}>
-          <Search size={18} className="search-icon" style={{ color: "var(--text-muted)" }} />
+        <div className="search-wrap" style={{ marginBottom: "28px", position: "relative", width: "100%" }}>
+          <Search size={18} className="search-icon" style={{ position: "absolute", left: "16px", top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)", pointerEvents: "none" }} />
           <input
             className="input search-input"
             style={{
+              width: "100%",
               borderRadius: "9999px",
               background: "#FFFFFF",
               border: "1px solid var(--border-light)",
@@ -399,7 +400,7 @@ export default function Dashboard() {
           <p style={{ color: "var(--text-muted)", margin: 0 }}>No resume matches "{search}". Try searching another keyword.</p>
         </div>
       ) : (
-        <div className="resume-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: "24px" }}>
+        <div className="resume-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))", gap: "20px", width: "100%" }}>
           {filteredResumes.map((r, i) => {
             const displayScore = r.lastScore ?? computeLiveScore(r).score;
             const isExcellent = displayScore >= 85;
@@ -416,6 +417,7 @@ export default function Dashboard() {
                   flexDirection: "column",
                   transition: "all 0.25s ease",
                   boxShadow: "0 4px 16px rgba(0,0,0,0.03)",
+                  width: "100%",
                 }}
                 whileHover={{ y: -4, boxShadow: "0 12px 32px rgba(0,0,0,0.08)", borderColor: "var(--primary)" }}
                 initial={{ opacity: 0, y: 12 }}
@@ -423,24 +425,24 @@ export default function Dashboard() {
                 transition={{ duration: 0.25, delay: i * 0.03 }}
               >
                 {/* Card Top Banner / Metadata */}
-                <div style={{ padding: "16px 20px", borderBottom: "1px solid var(--border-light)", display: "flex", justifyContent: "space-between", alignItems: "center", background: "var(--bg-subtle)" }}>
-                  <span style={{ fontSize: "0.75rem", fontWeight: 700, textTransform: "capitalize", color: "var(--primary)", background: "#FFFFFF", padding: "3px 10px", borderRadius: "9999px", border: "1px solid var(--border-light)" }}>
+                <div style={{ padding: "14px 18px", borderBottom: "1px solid var(--border-light)", display: "flex", justifyContent: "space-between", alignItems: "center", background: "var(--bg-subtle)", gap: "8px" }}>
+                  <span style={{ fontSize: "0.75rem", fontWeight: 700, textTransform: "capitalize", color: "var(--primary)", background: "#FFFFFF", padding: "3px 10px", borderRadius: "9999px", border: "1px solid var(--border-light)", whiteSpace: "nowrap" }}>
                     📄 {r.template || "Modern Clean"}
                   </span>
-                  <span style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>
+                  <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", whiteSpace: "nowrap" }}>
                     {new Date(r.updatedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                   </span>
                 </div>
 
                 {/* Card Body */}
-                <div style={{ padding: "20px 20px", flex: 1, display: "flex", flexDirection: "column", gap: "14px" }}>
+                <div style={{ padding: "18px 18px", flex: 1, display: "flex", flexDirection: "column", gap: "14px" }}>
                   <div>
-                    <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.25rem", fontWeight: 600, color: "var(--text-heading)", margin: "0 0 6px", lineHeight: 1.3 }}>
+                    <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.25rem", fontWeight: 600, color: "var(--text-heading)", margin: "0 0 6px", lineHeight: 1.3, wordBreak: "break-word" }}>
                       {r.title}
                     </h3>
-                    <div style={{ fontSize: "0.85rem", color: "var(--text-muted)", display: "flex", alignItems: "center", gap: "6px" }}>
+                    <div style={{ fontSize: "0.85rem", color: "var(--text-muted)", display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
                       <span style={{ fontWeight: 600, color: "var(--text-body)" }}>{r.personal?.fullName || "Candidate"}</span>
-                      {r.personal?.jobTitle && <span>• {r.personal.jobTitle}</span>}
+                      {r.personal?.jobTitle && <span style={{ color: "var(--text-muted)" }}>• {r.personal.jobTitle}</span>}
                     </div>
                   </div>
 
@@ -453,33 +455,35 @@ export default function Dashboard() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
+                    gap: "8px",
                     marginTop: "auto",
                   }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                      <div style={{ fontSize: "1.2rem", fontWeight: 800, color: isExcellent ? "#2D5016" : isGood ? "#B45309" : "#9E2A2B" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
+                      <div style={{ fontSize: "1.2rem", fontWeight: 800, color: isExcellent ? "#2D5016" : isGood ? "#B45309" : "#9E2A2B", flexShrink: 0 }}>
                         {displayScore}%
                       </div>
-                      <div style={{ fontSize: "0.78rem", fontWeight: 600, color: isExcellent ? "#2D5016" : isGood ? "#B45309" : "#9E2A2B" }}>
+                      <div style={{ fontSize: "0.78rem", fontWeight: 600, color: isExcellent ? "#2D5016" : isGood ? "#B45309" : "#9E2A2B", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         {isExcellent ? "Excellent ATS Match" : isGood ? "Good Potential" : "Needs Optimization"}
                       </div>
                     </div>
-                    <span style={{ fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: 500 }}>Live Score</span>
+                    <span style={{ fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: 500, flexShrink: 0 }}>Live Score</span>
                   </div>
                 </div>
 
                 {/* Card Footer Actions */}
-                <div style={{ padding: "12px 18px", borderTop: "1px solid var(--border-light)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", background: "#FFFFFF" }}>
+                <div style={{ padding: "12px 16px", borderTop: "1px solid var(--border-light)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", background: "#FFFFFF" }}>
                   <button
                     className="btn-area-cta"
-                    style={{ flex: 1, padding: "8px 14px", fontSize: "0.82rem", justifyContent: "center" }}
+                    style={{ flex: 1, minWidth: 0, padding: "8px 12px", fontSize: "0.82rem", justifyContent: "center" }}
                     onClick={() => navigate(`/builder/${r._id}`)}
                   >
-                    <Pencil size={14} /> Edit Resume
+                    <Pencil size={14} style={{ flexShrink: 0 }} />
+                    <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>Edit Resume</span>
                   </button>
 
                   <button
                     className="icon-btn"
-                    style={{ width: 34, height: 34, borderRadius: "50%", border: "1px solid var(--border-light)", background: "var(--bg-subtle)", display: "grid", placeItems: "center", cursor: "pointer" }}
+                    style={{ width: 34, height: 34, borderRadius: "50%", border: "1px solid var(--border-light)", background: "var(--bg-subtle)", display: "grid", placeItems: "center", cursor: "pointer", flexShrink: 0 }}
                     onClick={() => navigate(`/analyze/${r._id}`)}
                     title="Analyze Job Match"
                   >
@@ -488,7 +492,7 @@ export default function Dashboard() {
 
                   <button
                     className="icon-btn"
-                    style={{ width: 34, height: 34, borderRadius: "50%", border: "1px solid var(--border-light)", background: "var(--bg-subtle)", display: "grid", placeItems: "center", cursor: "pointer" }}
+                    style={{ width: 34, height: 34, borderRadius: "50%", border: "1px solid var(--border-light)", background: "var(--bg-subtle)", display: "grid", placeItems: "center", cursor: "pointer", flexShrink: 0 }}
                     onClick={() => duplicate(r._id)}
                     title="Duplicate Resume"
                   >
@@ -497,7 +501,7 @@ export default function Dashboard() {
 
                   <button
                     className="icon-btn"
-                    style={{ width: 34, height: 34, borderRadius: "50%", border: "1px solid var(--border-light)", background: "var(--bg-subtle)", display: "grid", placeItems: "center", cursor: "pointer" }}
+                    style={{ width: 34, height: 34, borderRadius: "50%", border: "1px solid var(--border-light)", background: "var(--bg-subtle)", display: "grid", placeItems: "center", cursor: "pointer", flexShrink: 0 }}
                     onClick={() => remove(r._id, r.title)}
                     title="Delete Resume"
                   >
