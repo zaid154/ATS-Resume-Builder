@@ -141,6 +141,8 @@ export default function ForgotPassword() {
               <div style={{ position: "relative" }}>
                 <ShieldCheck size={17} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
                 <input
+                  name="ats_otp_code"
+                  autoComplete="off"
                   className="input"
                   style={{
                     paddingLeft: "42px",
