@@ -53,7 +53,13 @@ export default function Builder() {
   const [saveState, setSaveState] = useState("saved"); // saved | dirty | saving
   const [showPresets, setShowPresets] = useState(false);
   const [showMoreMenu, setShowMoreMenu] = useState(false);
-  const [zoom, setZoom] = useState(0.7);
+  const [zoom, setZoom] = useState(() => {
+    if (typeof window !== "undefined" && window.innerWidth <= 640) {
+      const avail = window.innerWidth - 32;
+      return Math.min(0.44, Math.max(0.35, Math.floor((avail / 780) * 100) / 100));
+    }
+    return 0.7;
+  });
   const [fullPreview, setFullPreview] = useState(false);
   const [mobileTab, setMobileTab] = useState("edit"); // "edit" | "preview"
   const skipSave = useRef(true);
@@ -268,6 +274,23 @@ export default function Builder() {
     }
   };
 
+  const handleFit = () => {
+    if (typeof window !== "undefined" && window.innerWidth <= 640) {
+      const avail = window.innerWidth - 32;
+      setZoom(Math.min(0.44, Math.max(0.35, Math.floor((avail / 780) * 100) / 100)));
+    } else {
+      setZoom(0.7);
+    }
+  };
+
+  const switchToPreview = () => {
+    if (typeof window !== "undefined" && window.innerWidth <= 640 && zoom > 0.45) {
+      const avail = window.innerWidth - 32;
+      setZoom(Math.min(0.44, Math.max(0.35, Math.floor((avail / 780) * 100) / 100)));
+    }
+    setMobileTab("preview");
+  };
+
   const liveStats = data ? computeLiveScore(data) : { score: 0, label: "Empty" };
 
   if (!data) {
@@ -409,7 +432,7 @@ export default function Builder() {
         </button>
         <button
           className={`builder-tab-btn ${mobileTab === "preview" ? "active" : ""}`}
-          onClick={() => setMobileTab("preview")}
+          onClick={switchToPreview}
         >
           <Eye size={14} /> Live Preview ({liveStats.score}%)
         </button>
@@ -922,7 +945,7 @@ export default function Builder() {
               <button
                 className="btn btn-ghost btn-sm"
                 style={{ padding: "3px 7px" }}
-                onClick={() => setZoom((z) => Math.max(0.4, z - 0.08))}
+                onClick={() => setZoom((z) => Math.max(0.35, Math.round((z - 0.05) * 100) / 100))}
                 title="Zoom out"
               >
                 <ZoomOut size={13} />
@@ -931,7 +954,7 @@ export default function Builder() {
               <button
                 className="btn btn-ghost btn-sm"
                 style={{ padding: "3px 7px" }}
-                onClick={() => setZoom((z) => Math.min(1.2, z + 0.08))}
+                onClick={() => setZoom((z) => Math.min(1.2, Math.round((z + 0.05) * 100) / 100))}
                 title="Zoom in"
               >
                 <ZoomIn size={13} />
@@ -939,7 +962,7 @@ export default function Builder() {
               <button
                 className="btn btn-ghost btn-sm"
                 style={{ padding: "3px 8px", fontSize: "0.75rem" }}
-                onClick={() => setZoom(0.7)}
+                onClick={handleFit}
                 title="Fit to screen"
               >
                 Fit
@@ -962,6 +985,7 @@ export default function Builder() {
                 width: `${Math.round(780 * zoom)}px`,
                 height: `${Math.round(1040 * zoom)}px`,
                 position: "relative",
+                margin: "0 auto",
                 flexShrink: 0,
               }}
             >
@@ -971,7 +995,9 @@ export default function Builder() {
                   width: "780px",
                   transformOrigin: "top left",
                   transform: `scale(${zoom})`,
-                  boxShadow: "0 10px 30px rgba(0, 0, 0, 0.15)",
+                  boxShadow: "0 10px 30px rgba(0, 0, 0, 0.12)",
+                  background: "#ffffff",
+                  borderRadius: 4,
                 }}
               >
                 <ResumePreview data={data} />
@@ -985,7 +1011,7 @@ export default function Builder() {
       {mobileTab === "edit" && (
         <button
           className="mobile-preview-fab"
-          onClick={() => setMobileTab("preview")}
+          onClick={switchToPreview}
           title="View Live Resume Preview"
         >
           <Eye size={16} />
@@ -998,15 +1024,57 @@ export default function Builder() {
       {fullPreview && (
         <div className="fullscreen-modal-backdrop" onClick={() => setFullPreview(false)}>
           <div className="fullscreen-modal-head" onClick={(e) => e.stopPropagation()}>
-            <span className="row" style={{ gap: 8, fontSize: "1.1rem", fontWeight: 700 }}>
-              <Eye size={18} /> Fullscreen Resume Canvas
-            </span>
-            <button className="btn btn-ghost btn-sm" onClick={() => setFullPreview(false)}>
-              <X size={18} /> Close
-            </button>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.95rem", fontWeight: 700, color: "#FFFFFF" }}>
+              <Eye size={17} color="#A3E635" />
+              <span>Fullscreen Resume Preview</span>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <button 
+                className="btn btn-primary btn-sm" 
+                onClick={exportPDF}
+                style={{ padding: "6px 14px", fontSize: "0.8rem", background: "var(--primary)" }}
+              >
+                <Download size={14} /> Download PDF
+              </button>
+              <button 
+                className="btn btn-ghost btn-sm" 
+                onClick={() => setFullPreview(false)}
+                style={{ color: "#FFFFFF", borderColor: "rgba(255,255,255,0.25)", padding: "6px 12px", background: "rgba(255,255,255,0.1)" }}
+              >
+                <X size={15} /> Close
+              </button>
+            </div>
           </div>
           <div className="fullscreen-modal-body" onClick={(e) => e.stopPropagation()}>
-            <ResumePreview data={data} />
+            {(() => {
+              const modalScale = typeof window !== "undefined" && window.innerWidth <= 640 
+                ? Math.min(0.44, Math.max(0.35, (window.innerWidth - 32) / 780))
+                : 0.85;
+              return (
+                <div
+                  style={{
+                    width: `${Math.round(780 * modalScale)}px`,
+                    height: `${Math.round(1040 * modalScale)}px`,
+                    position: "relative",
+                    margin: "0 auto",
+                    flexShrink: 0,
+                  }}
+                >
+                  <div
+                    style={{
+                      width: "780px",
+                      transformOrigin: "top left",
+                      transform: `scale(${modalScale})`,
+                      boxShadow: "0 12px 40px rgba(0, 0, 0, 0.5)",
+                      background: "#ffffff",
+                      borderRadius: 4,
+                    }}
+                  >
+                    <ResumePreview data={data} />
+                  </div>
+                </div>
+              );
+            })()}
           </div>
         </div>
       )}
