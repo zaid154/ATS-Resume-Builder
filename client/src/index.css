@@ -2510,23 +2510,27 @@ select.input:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 20px;
+  padding: 10px 14px;
   background: #1c1c1e;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   color: #ffffff;
   flex-shrink: 0;
-  gap: 12px;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .fullscreen-modal-body {
   flex: 1;
   overflow-y: auto;
   overflow-x: auto;
-  padding: 24px 16px 40px;
+  padding: 16px 8px 30px;
   display: flex;
   justify-content: center;
   align-items: flex-start;
   -webkit-overflow-scrolling: touch;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* ---------- Builder Mobile Tabs & Responsiveness ---------- */

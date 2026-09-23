@@ -1024,24 +1024,26 @@ export default function Builder() {
       {fullPreview && (
         <div className="fullscreen-modal-backdrop" onClick={() => setFullPreview(false)}>
           <div className="fullscreen-modal-head" onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.95rem", fontWeight: 700, color: "#FFFFFF" }}>
-              <Eye size={17} color="#A3E635" />
-              <span>Fullscreen Resume Preview</span>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, overflow: "hidden" }}>
+              <Eye size={17} color="#A3E635" style={{ flexShrink: 0 }} />
+              <span style={{ fontSize: "0.9rem", fontWeight: 700, color: "#FFFFFF", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                Resume Preview
+              </span>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
               <button 
                 className="btn btn-primary btn-sm" 
                 onClick={exportPDF}
-                style={{ padding: "6px 14px", fontSize: "0.8rem", background: "var(--primary)" }}
+                style={{ padding: "6px 10px", fontSize: "0.78rem", background: "var(--primary)", display: "inline-flex", alignItems: "center", gap: 5, borderRadius: "8px", whiteSpace: "nowrap" }}
               >
-                <Download size={14} /> Download PDF
+                <Download size={13} /> <span>PDF</span>
               </button>
               <button 
                 className="btn btn-ghost btn-sm" 
                 onClick={() => setFullPreview(false)}
-                style={{ color: "#FFFFFF", borderColor: "rgba(255,255,255,0.25)", padding: "6px 12px", background: "rgba(255,255,255,0.1)" }}
+                style={{ color: "#FFFFFF", borderColor: "rgba(255,255,255,0.25)", padding: "6px 10px", background: "rgba(255,255,255,0.1)", display: "inline-flex", alignItems: "center", gap: 4, borderRadius: "8px", whiteSpace: "nowrap" }}
               >
-                <X size={15} /> Close
+                <X size={14} /> <span>Close</span>
               </button>
             </div>
           </div>
