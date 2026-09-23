@@ -324,6 +324,27 @@ export default function Builder() {
           <small>({liveStats.label})</small>
         </div>
 
+        {liveStats.typos > 0 && (
+          <span
+            style={{
+              color: "#dc2626",
+              fontSize: "0.74rem",
+              background: "#fef2f2",
+              border: "1px solid #fecaca",
+              padding: "3px 8px",
+              borderRadius: "9999px",
+              fontWeight: 700,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 4,
+              whiteSpace: "nowrap"
+            }}
+            title={`${liveStats.typos} spelling / gibberish issue(s) detected. ATS Score penalized.`}
+          >
+            ⚠️ {liveStats.typos} Typo{liveStats.typos > 1 ? "s" : ""} (-{liveStats.typos * 6} pts)
+          </span>
+        )}
+
         <span className={`save-state ${saveState}`}>
           {saveState === "saving" ? (
             <>
