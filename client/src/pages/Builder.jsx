@@ -428,13 +428,15 @@ export default function Builder() {
           className={`builder-tab-btn ${mobileTab === "edit" ? "active" : ""}`}
           onClick={() => setMobileTab("edit")}
         >
-          <Pencil size={14} /> Edit Form
+          <Pencil size={13} />
+          <span>Edit Form</span>
         </button>
         <button
           className={`builder-tab-btn ${mobileTab === "preview" ? "active" : ""}`}
           onClick={switchToPreview}
         >
-          <Eye size={14} /> Live Preview ({liveStats.score}%)
+          <Eye size={13} />
+          <span>Preview ({liveStats.score}%)</span>
         </button>
       </div>
 

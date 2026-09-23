@@ -2538,8 +2538,10 @@ select.input:focus {
   display: none;
   background: #FFFFFF;
   border-bottom: 1px solid var(--border-light);
-  padding: 8px 16px;
+  padding: 8px 12px;
   gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .builder-tab-btn {
@@ -2547,17 +2549,21 @@ select.input:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 10px 16px;
+  gap: 6px;
+  padding: 8px 10px;
+  min-height: 38px;
   border-radius: 9999px;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   border: 1px solid var(--border-light);
   background: var(--bg-subtle);
   color: var(--text-muted);
   cursor: pointer;
   transition: all 0.2s ease;
+  white-space: nowrap;
+  line-height: 1;
+  box-sizing: border-box;
 }
 
 .builder-tab-btn.active {
@@ -2565,6 +2571,12 @@ select.input:focus {
   color: #FFFFFF;
   border-color: var(--primary);
   box-shadow: 0 2px 8px rgba(35, 61, 24, 0.2);
+}
+
+.builder-tab-btn span {
+  white-space: nowrap;
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 
 .mobile-preview-fab {
