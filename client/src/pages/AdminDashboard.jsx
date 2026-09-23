@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Users, FileText, Trash2, ShieldCheck, Calendar, Eye, EyeOff } from "lucide-react";
+import { Users, FileText, Trash2, Calendar } from "lucide-react";
 import toast from "react-hot-toast";
 import api, { apiError } from "../api/client.js";
 
@@ -7,25 +7,6 @@ export default function AdminDashboard() {
   const [stats, setStats] = useState(null);
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  const [allowThemeToggle, setAllowThemeToggle] = useState(() => {
-    return localStorage.getItem("ats_allow_theme_toggle") !== "false";
-  });
-
-  useEffect(() => {
-    const syncVisibility = () => {
-      setAllowThemeToggle(localStorage.getItem("ats_allow_theme_toggle") !== "false");
-    };
-    window.addEventListener("ats_theme_config_change", syncVisibility);
-    return () => window.removeEventListener("ats_theme_config_change", syncVisibility);
-  }, []);
-
-  const toggleThemeVisibility = () => {
-    const nextVal = !allowThemeToggle;
-    setAllowThemeToggle(nextVal);
-    localStorage.setItem("ats_allow_theme_toggle", nextVal ? "true" : "false");
-    window.dispatchEvent(new Event("ats_theme_config_change"));
-  };
 
   useEffect(() => {
     fetchData();
@@ -79,29 +60,6 @@ export default function AdminDashboard() {
           <h1>Admin Dashboard</h1>
           <p>Manage users and monitor system statistics.</p>
         </div>
-
-        <button
-          onClick={toggleThemeVisibility}
-          title={allowThemeToggle ? "Hide theme toggle for users" : "Show theme toggle for users"}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            padding: "8px 16px",
-            borderRadius: 20,
-            fontSize: "0.85rem",
-            fontWeight: 700,
-            border: allowThemeToggle ? "1px solid #3b82f6" : "1px solid #ef4444",
-            background: allowThemeToggle ? "rgba(59, 130, 246, 0.1)" : "rgba(239, 68, 68, 0.1)",
-            color: allowThemeToggle ? "#3b82f6" : "#ef4444",
-            cursor: "pointer",
-            transition: "all 0.15s ease",
-          }}
-        >
-          <ShieldCheck size={16} />
-          <span>Theme Switcher: {allowThemeToggle ? "Visible" : "Hidden"}</span>
-          {allowThemeToggle ? <Eye size={16} /> : <EyeOff size={16} />}
-        </button>
       </div>
 
       <div className="stats-row" style={{ marginTop: 20 }}>
