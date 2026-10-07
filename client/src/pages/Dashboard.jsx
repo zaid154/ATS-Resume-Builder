@@ -14,118 +14,13 @@ import {
   Award,
   BarChart3,
   Sparkles,
-  ShieldCheck,
-  X,
-  Check,
 } from "lucide-react";
 import api, { apiError } from "../api/client.js";
 import { scoreColor } from "../lib/score.js";
 import { computeLiveScore } from "../lib/liveScore.js";
-import ResumePreview, { TEMPLATES } from "../components/templates/index.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
-
-
-
-
-const BLANK = {
-  title: "My Professional Resume",
-  template: "modern",
-  accent: "#2563eb",
-  personal: {
-    fullName: "Jane Doe",
-    jobTitle: "Senior Software Engineer",
-    email: "jane.doe@example.com",
-    phone: "+1 (555) 019-2834",
-    location: "San Francisco, CA",
-    website: "janedoe.dev",
-    linkedin: "linkedin.com/in/janedoe",
-    github: "github.com/janedoe",
-    summary:
-      "Senior Software Engineer with 5+ years building microservices, REST/GraphQL APIs, and React apps. Reduced API latency by 45% and led engineering sprints.",
-  },
-  experience: [
-    {
-      company: "Tech Solutions Inc.",
-      role: "Senior Software Engineer",
-      location: "San Francisco, CA",
-      startDate: "Jan 2022",
-      endDate: "Present",
-      current: true,
-      bullets: [
-        "Built RESTful microservices handling 500k+ daily requests with Node.js and Express.",
-        "Optimized MongoDB database indexing and aggregation pipelines, reducing query execution times by 40%.",
-        "Collaborated in an agile team of 8 engineers to ship modern React.js web interfaces and design tokens.",
-        "Set up CI/CD pipeline with GitHub Actions, speeding up releases by 35%.",
-      ],
-    },
-    {
-      company: "CloudScale Systems",
-      role: "Full-Stack Developer",
-      location: "Austin, TX",
-      startDate: "Jun 2019",
-      endDate: "Dec 2021",
-      current: false,
-      bullets: [
-        "Built real-time collaborative dashboard features with WebSockets, React, and Redis.",
-        "Automated SaaS subscription billing workflow integrating Stripe API for over 35,000 active users.",
-        "Reduced AWS EC2 infrastructure costs by $14,000 annually through container auto-scaling.",
-      ],
-    },
-  ],
-  education: [
-    {
-      school: "California State University",
-      degree: "Bachelor of Science",
-      field: "Computer Science",
-      startDate: "Sep 2015",
-      endDate: "May 2019",
-      grade: "3.8 GPA",
-    },
-  ],
-  skills: [
-    "JavaScript",
-    "TypeScript",
-    "React.js",
-    "Node.js",
-    "Express.js",
-    "MongoDB",
-    "PostgreSQL",
-    "REST API",
-    "Docker",
-    "AWS",
-    "Git",
-    "CI/CD",
-  ],
-  projects: [
-    {
-      name: "DevPulse - Realtime Monitoring",
-      description: "Automated synthetic monitoring tool checking endpoint health every 60 seconds with Slack alerts.",
-      link: "github.com/janedoe/devpulse",
-      tech: ["Node.js", "React", "MongoDB", "Docker"],
-    },
-    {
-      name: "Portfolio Platform",
-      description: "Full-stack web application with user authentication, database auto-sync, and responsive design.",
-      link: "github.com/janedoe/portfolio",
-      tech: ["React", "Express", "Tailwind CSS"],
-    },
-  ],
-  certifications: [
-    {
-      name: "AWS Certified Solutions Architect",
-      issuer: "Amazon Web Services",
-      date: "2023",
-    },
-    {
-      name: "MongoDB Certified Developer",
-      issuer: "MongoDB Inc.",
-      date: "2022",
-    },
-  ],
-  languages: ["English (Native)", "Spanish (Professional)"],
-};
-
-
+import { DEFAULT_RESUME } from "../lib/presets.js";
+import TemplatePickerModal from "../components/TemplatePickerModal.jsx";
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -136,7 +31,6 @@ export default function Dashboard() {
   const [search, setSearch] = useState("");
   const [showTemplateModal, setShowTemplateModal] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState("modern");
-  const [templateCategory, setTemplateCategory] = useState("All");
 
   const load = async () => {
     try {
@@ -153,7 +47,7 @@ export default function Dashboard() {
     load();
   }, []);
 
-  const createResume = async (initialData = BLANK) => {
+  const createResume = async (initialData = DEFAULT_RESUME) => {
     setCreating(true);
     try {
       const res = await api.post("/resumes", initialData);
@@ -514,230 +408,15 @@ export default function Dashboard() {
         </div>
       )}
 
-      {/* Clean 3-Column Visual Card Grid Template Chooser Modal */}
-      {showTemplateModal && (
-        <div className="preset-modal-backdrop" onClick={() => setShowTemplateModal(false)}>
-          <div
-            className="preset-modal"
-            style={{ maxWidth: 1120, width: "95%", padding: 24, maxHeight: "90vh", borderRadius: 'var(--radius-lg)' }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
-              <div>
-                <h3 style={{ fontFamily: "var(--font-sans)", fontSize: "1.4rem", fontWeight: 700, margin: 0, color: "var(--text-heading)" }}>
-                  Choose a Resume Template
-                </h3>
-                <p style={{ margin: "4px 0 0", fontSize: "0.88rem", color: "var(--text-muted)" }}>
-                  Pick from 16 ATS-optimized designs built for recruiters and automated screeners.
-                </p>
-              </div>
-              <button className="icon-btn" onClick={() => setShowTemplateModal(false)}>
-                <X size={20} />
-              </button>
-            </div>
-
-            {/* Category Filter Pills */}
-            <div
-              style={{
-                display: "flex",
-                gap: 8,
-                overflowX: "auto",
-                paddingBottom: 12,
-                marginBottom: 20,
-                borderBottom: "1px solid var(--border-light)",
-              }}
-            >
-              {["All", "Popular", "Traditional", "Clean", "Modern", "Creative", "Tech"].map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setTemplateCategory(cat)}
-                  style={{
-                    padding: "6px 16px",
-                    borderRadius: "9999px",
-                    fontSize: "0.82rem",
-                    fontWeight: 600,
-                    border: templateCategory === cat ? "1px solid var(--primary)" : "1px solid var(--border-light)",
-                    background: templateCategory === cat ? "var(--primary)" : "transparent",
-                    color: templateCategory === cat ? "#ffffff" : "var(--text-body)",
-                    cursor: "pointer",
-                    transition: "all 0.2s ease",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  {cat === "All" ? `All Templates (${TEMPLATES.length})` : cat}
-                </button>
-              ))}
-            </div>
-
-            {/* 3-Column Card Grid Container */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(3, 1fr)",
-                gap: 20,
-                maxHeight: "60vh",
-                overflowY: "auto",
-                paddingRight: 6,
-                paddingBottom: 16,
-              }}
-            >
-              {TEMPLATES.filter((t) => {
-                if (templateCategory === "All") return true;
-                return (t.badge || "").toLowerCase().includes(templateCategory.toLowerCase());
-              }).map((t) => {
-                const isSelected = selectedTemplate === t.id;
-                return (
-                  <div
-                    key={t.id}
-                    onClick={() => setSelectedTemplate(t.id)}
-                    style={{
-                      background: "#FFFFFF",
-                      borderRadius: "12px",
-                      border: isSelected ? "2px solid var(--primary)" : "1px solid var(--border-light)",
-                      overflow: "hidden",
-                      cursor: "pointer",
-                      transition: "all 0.2s ease",
-                      boxShadow: isSelected
-                        ? "0 6px 20px rgba(43, 58, 36, 0.15)"
-                        : "0 2px 8px rgba(0,0,0,0.03)",
-                      display: "flex",
-                      flexDirection: "column",
-                      position: "relative",
-                    }}
-                  >
-                    {/* Top Thumbnail Card Header */}
-                    <div
-                      style={{
-                        height: 200,
-                        background: "var(--bg-subtle)",
-                        overflow: "hidden",
-                        position: "relative",
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "flex-start",
-                        paddingTop: 10,
-                        borderBottom: "1px solid var(--border-light)",
-                      }}
-                    >
-                      {/* Badge tag */}
-                      <span
-                        style={{
-                          position: "absolute",
-                          top: 10,
-                          left: 10,
-                          zIndex: 10,
-                          fontSize: "0.68rem",
-                          fontWeight: 700,
-                          background: "#FFFFFF",
-                          padding: "3px 8px",
-                          borderRadius: "4px",
-                          color: "var(--primary)",
-                          border: "1px solid var(--border-light)",
-                        }}
-                      >
-                        {t.badge || "ATS Ready"}
-                      </span>
-
-                      {isSelected && (
-                        <div
-                          style={{
-                            position: "absolute",
-                            top: 10,
-                            right: 10,
-                            zIndex: 10,
-                            background: "var(--primary)",
-                            color: "#ffffff",
-                            borderRadius: "50%",
-                            padding: 4,
-                            boxShadow: "0 2px 6px rgba(0,0,0,0.2)",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                          }}
-                        >
-                          <Check size={14} />
-                        </div>
-                      )}
-
-                      {/* Mini Scaled Document Thumbnail */}
-                      <div
-                        style={{
-                          width: 780,
-                          height: 1040,
-                          transform: "scale(0.24)",
-                          transformOrigin: "top center",
-                          background: "#ffffff",
-                          boxShadow: "0 4px 16px rgba(0,0,0,0.12)",
-                          borderRadius: 2,
-                          pointerEvents: "none",
-                          userSelect: "none",
-                        }}
-                      >
-                        <ResumePreview data={{ ...BLANK, template: t.id }} showPageBreak={false} />
-                      </div>
-                    </div>
-
-                    {/* Bottom Info Section */}
-                    <div style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: 4, flex: 1 }}>
-                      <h4 style={{ margin: 0, fontFamily: "var(--font-sans)", fontSize: "1rem", fontWeight: 700, color: "var(--text-heading)" }}>
-                        {t.name}
-                      </h4>
-                      <p style={{ margin: 0, fontSize: "0.8rem", color: "var(--text-muted)", lineHeight: 1.4, flex: 1 }}>
-                        {t.desc}
-                      </p>
-
-                      <button
-                        className="btn-area-cta"
-                        style={{ marginTop: 10, width: "100%", justifyContent: "center", padding: "8px 12px", fontSize: "0.8rem" }}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setShowTemplateModal(false);
-                          createResume({ ...BLANK, template: t.id });
-                        }}
-                      >
-                        {creating ? "Creating..." : `Use ${t.name}`}
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Modal Footer */}
-            <div
-              className="row"
-              style={{
-                justifyContent: "space-between",
-                alignItems: "center",
-                paddingTop: 16,
-                marginTop: 8,
-                borderTop: "1px solid var(--border-light)",
-              }}
-            >
-              <div style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>
-                Selected: <strong style={{ color: "var(--primary)" }}>{TEMPLATES.find((t) => t.id === selectedTemplate)?.name}</strong>
-              </div>
-              <div className="row" style={{ gap: 10 }}>
-                <button className="btn btn-ghost" onClick={() => setShowTemplateModal(false)}>
-                  Cancel
-                </button>
-                <button
-                  className="btn-area-cta"
-                  style={{ padding: "10px 22px", fontSize: "0.85rem" }}
-                  onClick={() => {
-                    setShowTemplateModal(false);
-                    createResume({ ...BLANK, template: selectedTemplate });
-                  }}
-                  disabled={creating}
-                >
-                  {creating ? "Creating..." : "Continue with Selected"}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      <TemplatePickerModal
+        isOpen={showTemplateModal}
+        onClose={() => setShowTemplateModal(false)}
+        selectedTemplate={selectedTemplate}
+        onSelect={(id) => {
+          setSelectedTemplate(id);
+          createResume({ ...DEFAULT_RESUME, template: id });
+        }}
+      />
 
 
     </div>

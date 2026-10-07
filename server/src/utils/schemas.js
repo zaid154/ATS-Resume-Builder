@@ -23,50 +23,6 @@ export const resetPasswordSchema = z.object({
   path: ["confirmPassword"],
 });
 
-const experienceSchema = z.object({
-  company: z.string().default(""),
-  role: z.string().default(""),
-  location: z.string().default(""),
-  startDate: z.string().default(""),
-  endDate: z.string().default(""),
-  current: z.boolean().default(false),
-  bullets: z.array(z.string()).default([]),
-});
-
-const educationSchema = z.object({
-  school: z.string().default(""),
-  degree: z.string().default(""),
-  field: z.string().default(""),
-  startDate: z.string().default(""),
-  endDate: z.string().default(""),
-  grade: z.string().default(""),
-});
-
-const projectSchema = z.object({
-  name: z.string().default(""),
-  description: z.string().default(""),
-  link: z.string().default(""),
-  tech: z.array(z.string()).default([]),
-});
-
-const certificationSchema = z.object({
-  name: z.string().default(""),
-  issuer: z.string().default(""),
-  date: z.string().default(""),
-});
-
-const personalSchema = z.object({
-  fullName: z.string().default(""),
-  jobTitle: z.string().default(""),
-  email: z.string().default(""),
-  phone: z.string().default(""),
-  location: z.string().default(""),
-  website: z.string().default(""),
-  linkedin: z.string().default(""),
-  github: z.string().default(""),
-  summary: z.string().default(""),
-});
-
 export const resumeSchema = z.object({
   title: z.string().trim().max(120).optional().default("Untitled Resume"),
   template: z.string().optional().default("modern"),
@@ -80,7 +36,6 @@ export const resumeSchema = z.object({
   languages: z.any().optional(),
   lastScore: z.any().optional(),
 }).passthrough();
-
 
 export const analyzeSchema = z.object({
   resumeId: z.string().optional(),

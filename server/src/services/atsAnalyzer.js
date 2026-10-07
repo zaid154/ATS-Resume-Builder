@@ -287,11 +287,7 @@ export function analyzeResume(resume, jobDescription) {
     ? clamp(Math.round((strongBullets.length / allBullets.length) * 100))
     : 0;
 
-  // 7. Word Count Density (ideal 250 - 850 words)
   const wordCount = tokenize(resumeText).length;
-  let lengthScore = 100;
-  if (wordCount < 180) lengthScore = clamp(Math.round((wordCount / 180) * 100));
-  else if (wordCount > 900) lengthScore = clamp(100 - Math.round((wordCount - 900) / 15));
 
   const isJobAnalysis = Boolean((jobDescription || "").trim().length >= 20);
 

@@ -34,6 +34,7 @@ import api, { apiError } from "../api/client.js";
 import ResumePreview, { TEMPLATES, ACCENTS } from "../components/templates/index.jsx";
 import Section from "../components/builder/Section.jsx";
 import TagInput from "../components/builder/TagInput.jsx";
+import TemplatePickerModal from "../components/TemplatePickerModal.jsx";
 
 import { computeLiveScore } from "../lib/liveScore.js";
 import { PRESETS } from "../lib/presets.js";
@@ -53,7 +54,6 @@ export default function Builder() {
   const [saveState, setSaveState] = useState("saved"); // saved | dirty | saving
   const [showPresets, setShowPresets] = useState(false);
   const [showTemplateModal, setShowTemplateModal] = useState(false);
-  const [templateFilter, setTemplateFilter] = useState("All");
   const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [zoom, setZoom] = useState(() => {
     if (typeof window !== "undefined" && window.innerWidth <= 640) {
@@ -445,111 +445,15 @@ export default function Builder() {
         </div>
       )}
 
-      {/* Template Selector Modal */}
-      {showTemplateModal && (
-        <div className="preset-modal-backdrop" onClick={() => setShowTemplateModal(false)}>
-          <div
-            className="preset-modal template-modal-container"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
-              <div>
-                <h3 style={{ display: "flex", alignItems: "center", gap: 8, margin: 0, fontSize: "1.25rem", color: "var(--text-heading)", fontFamily: "var(--font-sans)", fontWeight: 700 }}>
-                  <Palette size={20} style={{ color: "var(--primary)" }} /> Choose Resume Template
-                </h3>
-                <p style={{ margin: "4px 0 0", fontSize: "0.85rem", color: "var(--text-muted)" }}>
-                  Select from 16 ATS-friendly designs. Preview updates immediately.
-                </p>
-              </div>
-              <button className="icon-btn" onClick={() => setShowTemplateModal(false)} title="Close">
-                <X size={20} />
-              </button>
-            </div>
-
-            {/* Category Filter Pills */}
-            <div
-              className="template-filter-scroll"
-              style={{
-                display: "flex",
-                gap: 8,
-                overflowX: "auto",
-                paddingBottom: 10,
-                marginBottom: 16,
-                borderBottom: "1px solid var(--border-light)",
-                WebkitOverflowScrolling: "touch",
-              }}
-            >
-              {["All", "Popular", "Clean", "Corporate", "Engineering", "Creative", "Leadership", "Academic"].map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setTemplateFilter(cat)}
-                  style={{
-                    padding: "5px 14px",
-                    borderRadius: "9999px",
-                    fontSize: "0.8rem",
-                    fontWeight: 600,
-                    border: templateFilter === cat ? "1px solid var(--primary)" : "1px solid var(--border-light)",
-                    background: templateFilter === cat ? "var(--primary)" : "var(--bg-subtle)",
-                    color: templateFilter === cat ? "#ffffff" : "var(--text-body)",
-                    cursor: "pointer",
-                    transition: "all 0.15s ease",
-                    whiteSpace: "nowrap",
-                    flexShrink: 0,
-                  }}
-                >
-                  {cat === "All" ? `All (${TEMPLATES.length})` : cat}
-                </button>
-              ))}
-            </div>
-
-            {/* Template Card Grid */}
-            <div className="template-cards-grid">
-              {TEMPLATES.filter((t) => {
-                if (templateFilter === "All") return true;
-                const badge = (t.badge || "").toLowerCase();
-                const desc = (t.desc || "").toLowerCase();
-                const name = (t.name || "").toLowerCase();
-                const filter = templateFilter.toLowerCase();
-                return badge.includes(filter) || desc.includes(filter) || name.includes(filter);
-              }).map((t) => {
-                const isSelected = data?.template === t.id;
-                return (
-                  <div
-                    key={t.id}
-                    className={`template-card-item ${isSelected ? "selected" : ""}`}
-                    onClick={() => {
-                      patch({ template: t.id });
-                      setShowTemplateModal(false);
-                      toast.success(`Template changed to ${t.name}`);
-                    }}
-                  >
-                    <div className="template-card-header">
-                      <span className="template-card-title">{t.name}</span>
-                      {t.badge && (
-                        <span className="template-card-badge">{t.badge}</span>
-                      )}
-                    </div>
-                    <p className="template-card-desc">{t.desc}</p>
-                    <div className="template-card-footer">
-                      {isSelected ? (
-                        <span className="template-card-active-label">
-                          <Check size={13} /> Active Template
-                        </span>
-                      ) : (
-                        <span className="template-card-select-label">
-                          Select Template →
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
+      <TemplatePickerModal
+        isOpen={showTemplateModal}
+        onClose={() => setShowTemplateModal(false)}
+        selectedTemplate={data?.template}
+        onSelect={(id) => {
+          patch({ template: id });
+          toast.success("Template changed");
+        }}
+      />
 
       {/* Mobile Tab Switcher (Visible only on <= 960px) */}
       <div className="builder-mobile-tabs">

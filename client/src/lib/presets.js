@@ -255,3 +255,5 @@ export const PRESETS = [
     },
   },
 ];
+
+export const DEFAULT_RESUME = PRESETS[0].data;
