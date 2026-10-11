@@ -111,64 +111,52 @@ export default function Navbar() {
               <span className="user-name">{user.name}</span>
               
               {dropdownOpen && (
-                <div 
-                  className="user-dropdown-menu"
-                  style={{
-                    position: "absolute",
-                    top: "100%",
-                    right: 0,
-                    marginTop: "10px",
-                    background: "#FFFFFF",
-                    border: "1px solid var(--border-light)",
-                    borderRadius: "14px",
-                    boxShadow: "0 10px 30px rgba(0,0,0,0.1)",
-                    minWidth: "210px",
-                    zIndex: 100,
-                    padding: "8px",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "4px"
-                  }}
-                >
-                  <div style={{ padding: "8px 12px", borderBottom: "1px solid var(--border-light)", marginBottom: "4px" }}>
-                    <div style={{ fontWeight: 700, fontSize: "0.88rem", color: "var(--text-heading)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{user.name}</div>
-                    <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{user.email}</div>
+                <div className="nav-profile-dropdown">
+                  <div className="nav-dropdown-header">
+                    <div className="nav-dropdown-name">{user.name}</div>
+                    <div className="nav-dropdown-email">{user.email}</div>
                   </div>
+
                   <Link
                     to="/dashboard"
-                    className="nav-link"
-                    style={{ padding: "8px 12px", width: "100%", fontSize: "0.85rem", borderRadius: "8px" }}
+                    className="nav-dropdown-item"
                     onClick={() => setDropdownOpen(false)}
                   >
-                    <LayoutDashboard size={15} />
+                    <LayoutDashboard size={16} />
                     <span>Dashboard</span>
                   </Link>
+
                   <Link
                     to="/analyze"
-                    className="nav-link"
-                    style={{ padding: "8px 12px", width: "100%", fontSize: "0.85rem", borderRadius: "8px" }}
+                    className="nav-dropdown-item"
                     onClick={() => setDropdownOpen(false)}
                   >
-                    <Target size={15} />
+                    <Target size={16} />
                     <span>ATS Analyzer</span>
                   </Link>
+
                   {isAdmin && (
                     <Link
                       to="/admin"
-                      className="nav-link"
-                      style={{ padding: "8px 12px", width: "100%", fontSize: "0.85rem", borderRadius: "8px" }}
+                      className="nav-dropdown-item"
                       onClick={() => setDropdownOpen(false)}
                     >
-                      <ShieldCheck size={15} />
+                      <ShieldCheck size={16} />
                       <span>Admin Panel</span>
                     </Link>
                   )}
-                  <button 
-                    className="btn btn-ghost btn-sm" 
-                    onClick={() => { handleLogout(); setDropdownOpen(false); }}
-                    style={{ padding: "8px 12px", width: "100%", justifyContent: "flex-start", color: "var(--danger)", border: "none", fontSize: "0.85rem", borderRadius: "8px" }}
+
+                  <hr className="nav-dropdown-divider" />
+
+                  <button
+                    type="button"
+                    className="nav-dropdown-item danger"
+                    onClick={() => {
+                      handleLogout();
+                      setDropdownOpen(false);
+                    }}
                   >
-                    <LogOut size={15} />
+                    <LogOut size={16} />
                     <span>Sign Out</span>
                   </button>
                 </div>
