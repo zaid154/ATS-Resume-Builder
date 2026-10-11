@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -17,6 +17,22 @@ import {
 import { scoreColor } from "../../lib/score.js";
 import { PRESETS } from "../../lib/presets.js";
 
+function getWordCount(data) {
+  if (!data) return 0;
+  const parts = [
+    data.personal?.fullName,
+    data.personal?.jobTitle,
+    data.personal?.summary,
+    ...(data.experience || []).flatMap((e) => [e.role, e.company, ...(e.bullets || [])]),
+    ...(data.education || []).flatMap((ed) => [ed.degree, ed.field, ed.school]),
+    ...(data.skills || []),
+    ...(data.projects || []).flatMap((p) => [p.name, p.description, ...(p.tech || [])]),
+    ...(data.certifications || []).map((c) => c.name),
+  ].filter(Boolean);
+  const words = parts.join(" ").trim().split(/\s+/).filter(Boolean);
+  return words.length;
+}
+
 export default function BuilderToolbar({
   id,
   data,
@@ -34,6 +50,20 @@ export default function BuilderToolbar({
   const navigate = useNavigate();
   const [showPresets, setShowPresets] = useState(false);
   const [showMoreMenu, setShowMoreMenu] = useState(false);
+
+  const totalWords = getWordCount(data);
+  const readingMinutes = Math.max(1, Math.ceil(totalWords / 220));
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setShowPresets(false);
+        setShowMoreMenu(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   return (
     <>
@@ -61,6 +91,14 @@ export default function BuilderToolbar({
           <small>({liveStats.label})</small>
         </div>
 
+        <div
+          className="builder-word-count-pill"
+          title={`Standard 1-page resumes target 450–700 words. Current: ${totalWords} words (~${readingMinutes} min read).`}
+        >
+          <strong>{totalWords}</strong> words
+          <span style={{ opacity: 0.65 }}>· ~{readingMinutes}m read</span>
+        </div>
+
         {liveStats.typos > 0 && (
           <span
             style={{
@@ -82,7 +120,7 @@ export default function BuilderToolbar({
           </span>
         )}
 
-        <span className={`save-state ${saveState}`}>
+        <span className={`save-state ${saveState}`} title="Autosaves automatically · Press Ctrl+S to save instantly">
           {saveState === "saving" ? (
             <>
               <Loader2 size={14} className="spin-inline" /> Saving…
@@ -136,8 +174,9 @@ export default function BuilderToolbar({
                 <button type="button" className="more-menu-item" onClick={onCopyPlainText}>
                   <Copy size={14} /> Copy Plain Text
                 </button>
-                <button type="button" className="more-menu-item" onClick={onSave}>
+                <button type="button" className="more-menu-item" onClick={onSave} title="Save resume (Ctrl+S)">
                   <Save size={14} /> Save Snapshot
+                  <kbd style={{ marginLeft: "auto", fontSize: "0.68rem", opacity: 0.6, background: "var(--bg-subtle)", padding: "1px 5px", borderRadius: "3px", border: "1px solid var(--border-light)" }}>Ctrl+S</kbd>
                 </button>
               </div>
             )}
@@ -151,7 +190,12 @@ export default function BuilderToolbar({
             style={{ display: "none" }}
           />
 
-          <button type="button" className="btn btn-primary btn-sm" onClick={onExportPDF}>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={onExportPDF}
+            title="Download ATS-Friendly PDF (Ctrl+P)"
+          >
             <Download size={15} /> Download PDF
           </button>
         </div>

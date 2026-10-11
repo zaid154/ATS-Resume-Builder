@@ -95,6 +95,28 @@ export default function Builder() {
     return () => window.removeEventListener("beforeunload", handler);
   }, [saveState]);
 
+  // Production keyboard shortcuts (Ctrl+S / Cmd+S to save, Ctrl+P to export, Esc to dismiss modal)
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        if (data) {
+          save(data);
+          toast.success("Resume saved (Ctrl+S)");
+        }
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p") {
+        e.preventDefault();
+        if (data) {
+          exportPDF();
+        }
+      } else if (e.key === "Escape") {
+        setShowTemplateModal(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [data]);
+
   const save = async (snapshot) => {
     setSaveState("saving");
     try {

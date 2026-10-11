@@ -39,11 +39,11 @@ export default function Landing() {
           transition={{ duration: 0.6 }}
         >
           <span className="area-eyebrow">
-            <Leaf size={13} color="#2D5016" /> Benefits
+            <Leaf size={13} color="#2D5016" /> Purpose-Built Career Platform
           </span>
-          <h1>We've cracked the code.</h1>
+          <h1>Build resumes that pass ATS screeners and get interviews.</h1>
           <p className="lead">
-            ATS Resume provides real screener insights, without the formatting overload.
+            Clean typography, live ATS scoring diagnostics, and 16 parseable templates. Export vectorized PDFs that applicant tracking systems can actually read — 100% free.
           </p>
         </motion.div>
 
@@ -51,49 +51,152 @@ export default function Landing() {
         <div className="area-features-row">
           <div className="area-feature-col">
             <Sparkles size={20} className="area-feat-icon" />
-            <h3>Amplify ATS Score</h3>
+            <h3>Live ATS Scoring</h3>
             <p>
-              Unlock data-driven decisions with comprehensive keyword diagnostics and live job description matching.
+              Get instant 0–100 evaluations based on keyword density, action verbs, and section completeness as you type.
             </p>
           </div>
 
           <div className="area-feature-col">
             <ShieldCheck size={20} className="area-feat-icon" />
-            <h3>Bypass Machine Filters</h3>
+            <h3>Parser-Friendly Layouts</h3>
             <p>
-              Engineered with 100% parser compliance for Workday, Taleo, Greenhouse, and Lever screeners.
+              Single and 2-column designs built without tables or text boxes that confuse Taleo and Workday screeners.
             </p>
           </div>
 
           <div className="area-feature-col">
             <Layout size={20} className="area-feat-icon" />
-            <h3>16 Precision Layouts</h3>
+            <h3>16 Tailored Templates</h3>
             <p>
-              Clean single & 2-column designs with custom typography, balanced spacing, and instant PDF export.
+              Clean typography-driven templates for software engineers, product managers, leaders, and creatives.
             </p>
           </div>
 
           <div className="area-feature-col">
             <Target size={20} className="area-feat-icon" />
-            <h3>Visualize Job Match</h3>
+            <h3>Job Description Matcher</h3>
             <p>
-              Generate precise, visually compelling reports that illustrate your score and missing keywords.
+              Paste any target job description to pinpoint matched skills, missing terms, and specific phrasing fixes.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 2. PANORAMIC CURVED IMAGE LANDSCAPE */}
-      <section className="area-panoramic-box">
-        <motion.img
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85"
-          alt="Panoramic mountain landscape"
-          className="area-panoramic-img"
-        />
+      {/* 2. LIVE ATS SCREENER SHOWCASE (Replaces generic landscape photo) */}
+      <section style={{ margin: "0 auto 80px", maxWidth: "1200px", padding: "0 24px" }}>
+        <div
+          style={{
+            background: "#FFFFFF",
+            border: "1px solid var(--border-light)",
+            borderRadius: "20px",
+            boxShadow: "0 20px 48px -8px rgba(0,0,0,0.08), 0 4px 16px -2px rgba(0,0,0,0.04)",
+            overflow: "hidden",
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+          }}
+        >
+          {/* Left: Document Canvas Snapshot */}
+          <div style={{ padding: "36px 32px", borderRight: "1px solid var(--border-light)", background: "#FAFAFA" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
+              <span style={{ fontSize: "0.75rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--text-muted)" }}>
+                A4 Document Preview
+              </span>
+              <span className="pv-page-badge" style={{ gap: 4 }}>
+                <FileText size={12} /> 1 Page Standard
+              </span>
+            </div>
+
+            <div style={{ background: "#FFFFFF", padding: "24px", borderRadius: "10px", border: "1px solid var(--border-light)", boxShadow: "0 4px 14px rgba(0,0,0,0.04)" }}>
+              <div style={{ borderBottom: "2px solid #18181B", paddingBottom: "12px", marginBottom: "14px" }}>
+                <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.4rem", fontWeight: 700, color: "var(--text-heading)" }}>
+                  Alex Rivera
+                </div>
+                <div style={{ fontSize: "0.85rem", color: "var(--primary)", fontWeight: 600 }}>
+                  Senior Full-Stack Engineer · San Francisco, CA
+                </div>
+                <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginTop: "4px" }}>
+                  alex.rivera@example.com · github.com/alexrivera
+                </div>
+              </div>
+
+              <div style={{ marginBottom: 12 }}>
+                <div style={{ fontSize: "0.78rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--text-heading)", marginBottom: 4 }}>
+                  Experience
+                </div>
+                <div style={{ fontSize: "0.82rem", fontWeight: 600, color: "var(--text-body)" }}>
+                  Senior Developer · TechScale Innovations (2022 – Present)
+                </div>
+                <div style={{ fontSize: "0.76rem", color: "var(--text-muted)", lineHeight: 1.5, marginTop: 4 }}>
+                  • Built microservices handling 2M+ daily API requests with Node.js, Express, and Redis caching.
+                  <br />
+                  • Cut application latency by 45% and established automated CI/CD pipelines via GitHub Actions.
+                </div>
+              </div>
+
+              <div>
+                <div style={{ fontSize: "0.78rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--text-heading)", marginBottom: 4 }}>
+                  Skills
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
+                  {["React", "Node.js", "TypeScript", "Express", "MongoDB", "Redis", "Docker", "CI/CD"].map((s) => (
+                    <span key={s} style={{ fontSize: "0.7rem", background: "var(--bg-subtle)", padding: "2px 7px", borderRadius: "4px", color: "var(--text-body)", fontWeight: 500 }}>
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Live ATS Diagnostics Card */}
+          <div style={{ padding: "36px 32px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
+              <span className="chip" style={{ background: "rgba(16, 185, 129, 0.1)", color: "#059669", fontSize: "0.75rem", fontWeight: 700 }}>
+                Live Screener Diagnostics
+              </span>
+            </div>
+
+            <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 8 }}>
+              <span style={{ fontSize: "3.2rem", fontWeight: 800, color: "#059669", lineHeight: 1, fontFamily: "var(--font-sans)" }}>
+                94
+              </span>
+              <span style={{ fontSize: "1.2rem", color: "var(--text-muted)", fontWeight: 600 }}>/ 100</span>
+              <span style={{ fontSize: "0.85rem", fontWeight: 700, color: "#059669", background: "#ECFDF5", padding: "4px 10px", borderRadius: "9999px" }}>
+                High ATS Match
+              </span>
+            </div>
+
+            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.6, margin: "0 0 20px" }}>
+              Heuristic validation verifies parser readability, decisive action verbs, and quantified accomplishments before submission.
+            </p>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.86rem", color: "var(--text-body)" }}>
+                <Check size={16} color="#059669" />
+                <span><strong>14 Target Keywords:</strong> 100% matched with job description</span>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.86rem", color: "var(--text-body)" }}>
+                <Check size={16} color="#059669" />
+                <span><strong>Quantified Metrics:</strong> Latency -45%, 2M+ requests detected</span>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.86rem", color: "var(--text-body)" }}>
+                <Check size={16} color="#059669" />
+                <span><strong>Action Verbs:</strong> Strong starters (Built, Cut, Established)</span>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.86rem", color: "var(--text-body)" }}>
+                <Check size={16} color="#059669" />
+                <span><strong>Zero Format Friction:</strong> Clean single-page A4 structure</span>
+              </div>
+            </div>
+
+            <div style={{ marginTop: 24, paddingTop: 20, borderTop: "1px solid var(--border-light)" }}>
+              <Link to={ctaTo} className="btn btn-primary btn-sm" style={{ padding: "10px 20px", display: "inline-flex", alignItems: "center", gap: 8 }}>
+                Build Your ATS Resume Now <ArrowUpRight size={15} />
+              </Link>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* 3. DEDICATED TEMPLATES SHOWCASE SECTION (#templates) */}

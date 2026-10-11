@@ -1755,6 +1755,26 @@ select.input:focus {
   display: inline-block;
 }
 
+.builder-word-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  padding: 4px 11px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  box-shadow: var(--shadow-xs);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.builder-word-count-pill strong {
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
 /* ---------- Editor Panel ---------- */
 .editor-panel {
   display: flex;
@@ -2443,6 +2463,10 @@ select.input:focus {
   }
 
   .save-state {
+    display: none !important;
+  }
+
+  .builder-word-count-pill {
     display: none !important;
   }
   
