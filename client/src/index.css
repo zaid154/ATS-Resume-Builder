@@ -1,4 +1,4 @@
-﻿/* Design tokens & base styles - Luxury Editorial Aesthetic */
+/* Design tokens & base styles - Luxury Editorial Aesthetic */
 
 :root {
   /* Typography - Ultra-Crisp Editorial Serif + Clean Modern Sans */
@@ -1599,6 +1599,7 @@ select.input:focus {
   font-weight: 700;
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   white-space: nowrap;
 }
 .zoom-val {

@@ -14,6 +14,7 @@ import {
   Award,
   BarChart3,
   Sparkles,
+  ShieldCheck,
 } from "lucide-react";
 import api, { apiError } from "../api/client.js";
 import { scoreColor } from "../lib/score.js";
@@ -320,8 +321,8 @@ export default function Dashboard() {
               >
                 {/* Card Top Banner / Metadata */}
                 <div style={{ padding: "14px 18px", borderBottom: "1px solid var(--border-light)", display: "flex", justifyContent: "space-between", alignItems: "center", background: "var(--bg-subtle)", gap: "8px" }}>
-                  <span style={{ fontSize: "0.75rem", fontWeight: 700, textTransform: "capitalize", color: "var(--primary)", background: "#FFFFFF", padding: "3px 10px", borderRadius: "9999px", border: "1px solid var(--border-light)", whiteSpace: "nowrap" }}>
-                    📄 {r.template || "Modern Clean"}
+                  <span style={{ fontSize: "0.75rem", fontWeight: 700, textTransform: "capitalize", color: "var(--primary)", background: "#FFFFFF", padding: "3px 10px", borderRadius: "9999px", border: "1px solid var(--border-light)", whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                    <FileText size={12} /> {r.template || "Modern Clean"}
                   </span>
                   <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", whiteSpace: "nowrap" }}>
                     {new Date(r.updatedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}

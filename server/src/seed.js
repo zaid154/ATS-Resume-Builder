@@ -13,15 +13,15 @@ dotenv.config({ path: path.resolve(__dirname, "../../.env") });
 
 async function seedDatabase() {
   try {
-    console.log("🌱 Connecting to MongoDB Atlas for seeding...");
+    console.log("[SEED] Connecting to MongoDB Atlas...");
     console.log("URI:", process.env.MONGO_URI);
     await mongoose.connect(process.env.MONGO_URI);
-    console.log("✓ Connected to MongoDB Atlas");
+    console.log("[SEED] Connected to MongoDB Atlas");
 
     // Clear existing data
     await User.deleteMany({});
     await Resume.deleteMany({});
-    console.log("🧹 Cleared old Users and Resumes collections.");
+    console.log("[SEED] Cleared existing Users and Resumes collections.");
 
     // 1. Create Admin User (Mohd Zaid)
     const adminUser = await User.create({
@@ -30,7 +30,7 @@ async function seedDatabase() {
       password: "123456",
       role: "admin",
     });
-    console.log(`👤 Admin created: ${adminUser.email} (ID: ${adminUser._id})`);
+    console.log(`[SEED] Admin created: ${adminUser.email} (ID: ${adminUser._id})`);
 
     // 2. Create Demo Regular User
     const demoUser = await User.create({
@@ -39,7 +39,7 @@ async function seedDatabase() {
       password: "password123",
       role: "user",
     });
-    console.log(`👤 Demo User created: ${demoUser.email} (ID: ${demoUser._id})`);
+    console.log(`[SEED] Demo User created: ${demoUser.email} (ID: ${demoUser._id})`);
 
     // 3. Create Sample Resumes for Admin (Mohd Zaid)
     const adminResume1 = await Resume.create({
@@ -150,13 +150,13 @@ async function seedDatabase() {
       lastScore: 82,
     });
 
-    console.log(`📄 Created 3 sample resumes in database!`);
+    console.log(`[SEED] Created 3 sample resumes in database:`);
     console.log(`   - ${adminResume1.title} (Score: ${adminResume1.lastScore}%)`);
     console.log(`   - ${adminResume2.title} (Score: ${adminResume2.lastScore}%)`);
     console.log(`   - ${demoResume.title} (Score: ${demoResume.lastScore}%)`);
 
     console.log("\n==========================================");
-    console.log("🎉 Seeding done!");
+    console.log("[SEED] Seeding completed successfully.");
     console.log("==========================================");
     console.log("Logins ready for testing:");
     console.log("1. Admin: zaidm1323@gmail.com / 123456");
@@ -165,7 +165,7 @@ async function seedDatabase() {
 
     process.exit(0);
   } catch (error) {
-    console.error("❌ Seeding Error:", error);
+    console.error("[SEED ERROR]", error);
     process.exit(1);
   }
 }

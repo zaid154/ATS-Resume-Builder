@@ -116,14 +116,14 @@ export default function Register() {
               disabled={loading}
               style={{ width: "100%", justifyContent: "center", padding: "13px", fontSize: "0.92rem", marginTop: "8px" }}
             >
-              <UserPlus size={16} /> {loading ? "Creating Account…" : "Create Free Account ↗"}
+              <UserPlus size={16} /> {loading ? "Creating Account…" : "Create Free Account"}
             </button>
           </form>
 
           <p style={{ margin: "24px 0 0", fontSize: "0.88rem", color: "var(--text-muted)", textAlign: "center" }}>
             Already have an account?{" "}
             <Link to="/login" style={{ color: "var(--primary)", fontWeight: 600, textDecoration: "none" }}>
-              Sign in here ↗
+              Sign in here
             </Link>
           </p>
         </div>

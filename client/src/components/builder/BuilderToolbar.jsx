@@ -12,6 +12,7 @@ import {
   Copy,
   Save,
   Download,
+  AlertTriangle,
 } from "lucide-react";
 import { scoreColor } from "../../lib/score.js";
 import { PRESETS } from "../../lib/presets.js";
@@ -77,7 +78,7 @@ export default function BuilderToolbar({
             }}
             title={`${liveStats.typos} spelling / gibberish issue(s) detected. ATS Score penalized.`}
           >
-            ⚠️ {liveStats.typos} Typo{liveStats.typos > 1 ? "s" : ""} (-{liveStats.typos * 6} pts)
+            <AlertTriangle size={13} /> {liveStats.typos} Typo{liveStats.typos > 1 ? "s" : ""} (-{liveStats.typos * 6} pts)
           </span>
         )}
 

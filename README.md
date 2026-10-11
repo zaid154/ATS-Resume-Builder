@@ -1,29 +1,29 @@
-# ATS Resume Builder & Analyzer 🚀
+# ATS Resume Builder & Analyzer
 
-A production-grade, full-stack **MERN** application designed to help job seekers build ATS-compliant resumes, score them against real job descriptions, identify missing keywords, and export vectorized, parseable PDFs.
+A full-stack MERN application for building ATS-friendly resumes, scoring them against real job descriptions, identifying missing keywords, and exporting clean, parser-friendly PDFs.
 
-Built with a **luxury editorial pure-white UI**, responsive floating navigation, and a heuristic ATS scoring engine.
-
----
-
-## 🌟 Key Highlights
-
-- 📄 **16+ ATS-Optimized Templates**: Designed for engineering, product, executive, creative, and consulting roles with single and two-column layouts.
-- 🎯 **Real-Time ATS Scoring Engine (0–100%)**: Heuristic algorithm that evaluates keyword density, required vs. preferred skills, action verbs, measurable impact, and section completeness.
-- 🔍 **Job Description Keyword Diagnostics**: Paste any job description to instantly see matched skills, missing terms, and actionable recommendations with one-click keyword copying.
-- ⚡ **Interactive Resume Builder**: Drag-and-drop section ordering, rich bullet-point editing, real-time A4 document canvas with zoom controls, font switching, and auto-save.
-- 🖨️ **Text-Selectable Vectorized PDF Export**: Generates clean, parser-friendly PDFs that pass Workday, Taleo, Greenhouse, and Lever screeners with 100% fidelity.
-- 🔒 **Secure Authentication**: JWT-based authentication with bcrypt password hashing, session persistence, and secure token-based password reset workflows.
-- 🎨 **Luxury Editorial Design System**: Pure crisp white canvas (`#FFFFFF`), high-contrast typography (Google Fonts *Newsreader* & *Plus Jakarta Sans*), subtle botanical accents, and smooth micro-interactions.
+Built with React 18, Express, and MongoDB, featuring a clean editorial UI and an internal heuristic ATS scoring engine.
 
 ---
 
-## 🛠️ Technology Stack
+## Key Features
+
+- **16+ ATS-Optimized Templates**: Layouts for engineering, product, executive, creative, and consulting roles with single and two-column formats.
+- **Real-Time ATS Scoring Engine (0–100%)**: Evaluates keyword density, required vs. preferred skills, action verbs, measurable impact, and section completeness.
+- **Job Description Diagnostics**: Compares your resume against any job description to surface matched skills, missing terms, and recommended improvements.
+- **Interactive Resume Builder**: Drag-and-drop section ordering, rich bullet-point editing, real-time A4 document canvas with zoom controls, font switching, and auto-save.
+- **Text-Selectable Vectorized PDF Export**: Generates clean, parser-friendly PDFs that work with Workday, Taleo, Greenhouse, and Lever screeners.
+- **Authentication**: JWT-based authentication with bcrypt password hashing, session persistence, and token-based password reset workflows.
+- **Editorial Design System**: Crisp white canvas, high-contrast typography (Newsreader & Plus Jakarta Sans), and responsive layout.
+
+---
+
+## Tech Stack
 
 | Layer | Technologies |
 |---|---|
 | **Frontend** | React 18, Vite, React Router v6, Framer Motion, Lucide Icons, Axios, React Hot Toast |
-| **Styling** | Vanilla CSS Design System with CSS Variables (Pure White Aesthetic & Editorial Typography) |
+| **Styling** | Vanilla CSS Design System with CSS Variables |
 | **Backend** | Node.js, Express.js, REST API Architecture |
 | **Database** | MongoDB Atlas, Mongoose ODM |
 | **Authentication** | JSON Web Tokens (JWT), Bcrypt.js password hashing |
@@ -32,7 +32,7 @@ Built with a **luxury editorial pure-white UI**, responsive floating navigation,
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 ATS-Resume-Builder/
@@ -72,7 +72,7 @@ ATS-Resume-Builder/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -93,7 +93,7 @@ cd ATS-Resume-Builder
 
 ### Step 2: Install Dependencies
 
-Install root, client, and server dependencies with a single command:
+Install root, client, and server dependencies:
 
 ```bash
 npm run install:all
@@ -159,9 +159,9 @@ npm run dev
 
 ---
 
-## 🔌 API Endpoints Reference
+## API Reference
 
-### 🔐 Authentication (`/api/auth`)
+### Authentication (`/api/auth`)
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
@@ -171,7 +171,7 @@ npm run dev
 | `POST` | `/api/auth/forgot-password` | Public | Send password reset link via email |
 | `POST` | `/api/auth/reset-password/:token` | Public | Reset password with token |
 
-### 📄 Resumes (`/api/resumes`)
+### Resumes (`/api/resumes`)
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
@@ -182,7 +182,7 @@ npm run dev
 | `POST` | `/api/resumes/:id/duplicate` | Private | Duplicate an existing resume |
 | `DELETE` | `/api/resumes/:id` | Private | Delete a resume |
 
-### 🎯 ATS Scoring & Analysis (`/api/ats`)
+### ATS Analysis (`/api/ats`)
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
@@ -190,9 +190,9 @@ npm run dev
 
 ---
 
-## 🧠 How the ATS Scoring Algorithm Works
+## ATS Scoring Engine
 
-The built-in ATS engine (`server/src/services/atsAnalyzer.js`) runs independent of third-party AI rate limits, delivering instant, reproducible evaluation:
+The built-in ATS engine (`server/src/services/atsAnalyzer.js`) evaluates resumes using deterministic criteria:
 
 ```
 Total ATS Score (100%) =
@@ -206,7 +206,7 @@ Total ATS Score (100%) =
 
 ---
 
-## 📦 Production Deployment
+## Production Deployment
 
 To create an optimized production build:
 
@@ -222,15 +222,15 @@ The compiled static assets in `client/dist` can be served directly by Express, N
 
 ---
 
-## 👨‍💻 Author & Credits
+## Author & Credits
 
 - **Developer**: Mohd Zaid
 - **GitHub**: [@zaid154](https://github.com/zaid154)
 - **Portfolio**: [portfolio-zeta-drab-97.vercel.app](https://portfolio-zeta-drab-97.vercel.app/)
-- **Email**: [trendykart.app@gmail.com](mailto:trendykart.app@gmail.com) · [zaidm1323@gmail.com](mailto:zaidm1323@gmail.com)
+- **Email**: [zaidm1323@gmail.com](mailto:zaidm1323@gmail.com)
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the [MIT License](LICENSE).

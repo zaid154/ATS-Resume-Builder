@@ -108,7 +108,7 @@ export default function Login() {
           <p style={{ margin: "24px 0 0", fontSize: "0.88rem", color: "var(--text-muted)", textAlign: "center" }}>
             New to ATS Resume?{" "}
             <Link to="/register" style={{ color: "var(--primary)", fontWeight: 600, textDecoration: "none" }}>
-              Create an account ↗
+              Create an account
             </Link>
           </p>
         </div>

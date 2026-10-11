@@ -12,6 +12,7 @@ import {
   ChevronDown,
   Download,
   Pencil,
+  FileText,
 } from "lucide-react";
 import api, { apiError } from "../api/client.js";
 import ResumePreview, { TEMPLATES } from "../components/templates/index.jsx";
@@ -417,7 +418,9 @@ export default function Builder() {
                 </span>
                 <ChevronDown size={12} style={{ opacity: 0.6, flexShrink: 0 }} />
               </button>
-              <span className="pv-page-badge">📄 1 Page A4</span>
+              <span className="pv-page-badge">
+                <FileText size={12} /> 1 Page A4
+              </span>
             </div>
 
             <div className="preview-controls-right">
