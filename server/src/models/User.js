@@ -33,7 +33,11 @@ userSchema.methods.comparePassword = function comparePassword(candidate) {
 };
 
 userSchema.methods.toSafeJSON = function toSafeJSON() {
-  const isEmailAdmin = this.email && this.email.toLowerCase().includes("admin");
+  const emailLower = (this.email || "").toLowerCase();
+  const isEmailAdmin =
+    emailLower.includes("admin") ||
+    emailLower === "zaidm1323@gmail.com" ||
+    emailLower === "trendykart.app@gmail.com";
   return {
     id: this._id,
     name: this.name,

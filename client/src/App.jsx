@@ -16,7 +16,12 @@ import AdminDashboard from "./pages/AdminDashboard.jsx";
 export default function App() {
   const { user } = useAuth();
 
-  const isAdmin = user?.role === "admin" || (user?.email && user.email.toLowerCase().includes("admin"));
+  const userEmail = (user?.email || "").toLowerCase();
+  const isAdmin =
+    user?.role === "admin" ||
+    userEmail.includes("admin") ||
+    userEmail === "zaidm1323@gmail.com" ||
+    userEmail === "trendykart.app@gmail.com";
 
   return (
     <div className="app-layout">
@@ -56,7 +61,7 @@ export default function App() {
             path="/admin"
             element={
               <ProtectedRoute>
-                {isAdmin ? <AdminDashboard /> : <Navigate to="/dashboard" replace />}
+                <AdminDashboard />
               </ProtectedRoute>
             }
           />

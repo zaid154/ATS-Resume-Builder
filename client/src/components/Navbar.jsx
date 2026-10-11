@@ -12,7 +12,12 @@ export default function Navbar() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  const isAdmin = user?.role === "admin" || (user?.email && user.email.toLowerCase().includes("admin"));
+  const userEmail = (user?.email || "").toLowerCase();
+  const isAdmin =
+    user?.role === "admin" ||
+    userEmail.includes("admin") ||
+    userEmail === "zaidm1323@gmail.com" ||
+    userEmail === "trendykart.app@gmail.com";
 
   // Close dropdown on outside click
   useEffect(() => {

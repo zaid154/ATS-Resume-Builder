@@ -24,7 +24,11 @@ export function requireAdmin(req, res, next) {
   if (!req.user) {
     return res.status(401).json({ message: "Not authenticated" });
   }
-  const isEmailAdmin = req.user.email && req.user.email.toLowerCase().includes("admin");
+  const emailLower = (req.user.email || "").toLowerCase();
+  const isEmailAdmin =
+    emailLower.includes("admin") ||
+    emailLower === "zaidm1323@gmail.com" ||
+    emailLower === "trendykart.app@gmail.com";
   if (req.user.role !== "admin" && !isEmailAdmin) {
     return res.status(403).json({ message: "Forbidden: Admin access required" });
   }
