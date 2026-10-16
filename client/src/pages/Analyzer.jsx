@@ -37,6 +37,28 @@ Requirements:
   },
 ];
 
+function KeywordCloud({ items = [], isMatch, onCopy, critical = false }) {
+  if (!items.length) {
+    return <p className="br-tip">{isMatch ? "No overlap yet — add relevant keywords below." : "Great — you covered the key terms."}</p>;
+  }
+  return (
+    <div className="keyword-cloud">
+      {items.map((k) => (
+        <span
+          key={k}
+          className={`kw ${isMatch ? "kw-match" : "kw-miss"} ${onCopy ? "clickable-kw" : ""}`}
+          onClick={onCopy ? () => onCopy(k) : undefined}
+          title={onCopy ? "Click to copy keyword" : undefined}
+          style={critical ? { background: "#fee2e2", borderColor: "#fca5a5", color: "#991b1b" } : undefined}
+        >
+          {isMatch ? <Check size={12} /> : <X size={12} />} {k}
+          {onCopy && <Copy size={11} style={{ marginLeft: 2 }} />}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export default function Analyzer() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -50,8 +72,8 @@ export default function Analyzer() {
     api
       .get("/resumes")
       .then((res) => {
-        setResumes(res.data.resumes);
-        if (!id && res.data.resumes[0]) setSelectedId(res.data.resumes[0]._id);
+        setResumes(res.data.resumes || []);
+        if (!id && res.data.resumes?.[0]) setSelectedId(res.data.resumes[0]._id);
       })
       .catch((err) => toast.error(apiError(err)));
   }, [id]);
@@ -77,12 +99,12 @@ export default function Analyzer() {
   };
 
   return (
-    <div className="container">
-      {/* Luxury Header */}
-      <div className="dash-header-section" style={{ marginBottom: "32px" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "16px" }}>
+    <div className="container" style={{ paddingBottom: 60 }}>
+      {/* Header */}
+      <div className="dash-header-section" style={{ marginBottom: 32 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 16 }}>
           <div>
-            <span className="area-eyebrow" style={{ marginBottom: "8px" }}>
+            <span className="area-eyebrow" style={{ marginBottom: 8 }}>
               <Target size={13} color="#2D5016" /> ATS Screener Diagnostics & Job Match
             </span>
             <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "2.3rem", fontWeight: 400, margin: "0 0 6px", color: "var(--text-heading)" }}>
@@ -94,7 +116,7 @@ export default function Analyzer() {
           </div>
           <button
             className="btn btn-ghost"
-            style={{ borderRadius: "9999px", padding: "10px 20px", border: "1px solid var(--border-light)", background: "#FFFFFF" }}
+            style={{ borderRadius: 9999, padding: "10px 20px", border: "1px solid var(--border-light)", background: "#FFFFFF" }}
             onClick={() => navigate("/dashboard")}
           >
             <ArrowLeft size={16} /> Dashboard
@@ -103,23 +125,21 @@ export default function Analyzer() {
       </div>
 
       {resumes.length === 0 ? (
-        <div className="empty-card" style={{ padding: "64px 32px", background: "#FFFFFF", borderRadius: "20px", textAlign: "center", border: "1px dashed var(--border-light)" }}>
+        <div style={{ padding: "64px 32px", background: "#FFFFFF", borderRadius: 20, textAlign: "center", border: "1px dashed var(--border-light)" }}>
           <Target size={44} style={{ color: "var(--primary)", margin: "0 auto 16px" }} />
-          <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.6rem", fontWeight: 400, margin: "0 0 8px", color: "var(--text-heading)" }}>No Resume to Analyze</h3>
-          <p style={{ maxWidth: "440px", margin: "0 auto 24px", color: "var(--text-muted)", fontSize: "0.95rem" }}>Create a resume first in your workspace, then come back to score it against target job descriptions.</p>
-          <Link to="/dashboard" className="btn-area-cta" style={{ padding: "12px 28px", fontSize: "0.9rem" }}>
-            Go to Workspace
-          </Link>
+          <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.6rem", fontWeight: 400, margin: "0 0 8px" }}>No Resume to Analyze</h3>
+          <p style={{ maxWidth: 440, margin: "0 auto 24px", color: "var(--text-muted)", fontSize: "0.95rem" }}>Create a resume first in your workspace, then score it against target job descriptions.</p>
+          <Link to="/dashboard" className="btn-area-cta" style={{ padding: "12px 28px", fontSize: "0.9rem" }}>Go to Workspace</Link>
         </div>
       ) : (
         <div className="analyzer-grid">
           {/* Input Card */}
-          <div className="card card-pad" style={{ background: "#FFFFFF", border: "1px solid var(--border-light)", borderRadius: "20px", boxShadow: "0 4px 16px rgba(0,0,0,0.03)", padding: "28px" }}>
+          <div className="card card-pad" style={{ background: "#FFFFFF", border: "1px solid var(--border-light)", borderRadius: 20, boxShadow: "0 4px 16px rgba(0,0,0,0.03)", padding: 28 }}>
             <div className="field">
               <label style={{ fontWeight: 600, color: "var(--text-heading)", marginBottom: 8, fontSize: "0.9rem" }}>Select Resume</label>
               <select
                 className="input"
-                style={{ borderRadius: "12px", background: "var(--bg-subtle)", border: "1px solid var(--border-light)", padding: "10px 14px", fontSize: "0.92rem", fontWeight: 500 }}
+                style={{ borderRadius: 12, background: "var(--bg-subtle)", border: "1px solid var(--border-light)", padding: "10px 14px", fontSize: "0.92rem", fontWeight: 500 }}
                 value={selectedId}
                 onChange={(e) => setSelectedId(e.target.value)}
               >
@@ -132,14 +152,14 @@ export default function Analyzer() {
             </div>
 
             <div className="field" style={{ marginTop: 20 }}>
-              <div className="row" style={{ justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8, flexWrap: "wrap", gap: 6 }}>
                 <label style={{ marginBottom: 0, fontWeight: 600, color: "var(--text-heading)", fontSize: "0.9rem" }}>Target Job Description</label>
-                <div className="row" style={{ gap: 6 }}>
+                <div style={{ display: "flex", gap: 6 }}>
                   {SAMPLE_JDS.map((s, idx) => (
                     <button
                       key={idx}
                       className="btn btn-ghost btn-sm"
-                      style={{ borderRadius: "9999px", fontSize: "0.75rem", padding: "4px 10px", background: "var(--bg-subtle)", border: "1px solid var(--border-light)" }}
+                      style={{ borderRadius: 9999, fontSize: "0.75rem", padding: "4px 10px", background: "var(--bg-subtle)", border: "1px solid var(--border-light)" }}
                       onClick={() => setJd(s.text)}
                       type="button"
                     >
@@ -150,32 +170,28 @@ export default function Analyzer() {
               </div>
               <textarea
                 className="textarea"
-                style={{ minHeight: 240, marginTop: 6, borderRadius: "12px", background: "var(--bg-subtle)", border: "1px solid var(--border-light)", padding: "14px", fontSize: "0.9rem", lineHeight: 1.5 }}
+                style={{ minHeight: 240, marginTop: 6, borderRadius: 12, background: "var(--bg-subtle)", border: "1px solid var(--border-light)", padding: 14, fontSize: "0.9rem", lineHeight: 1.5 }}
                 value={jd}
                 onChange={(e) => setJd(e.target.value)}
                 placeholder="Paste the full job description here (skills, requirements, responsibilities)…"
               />
-              <p className="field-hint" style={{ fontSize: "0.8rem", color: "var(--text-muted)", marginTop: 6 }}>
-                We extract key technical & role terminology and match them against your resume syntax.
+              <p style={{ fontSize: "0.8rem", color: "var(--text-muted)", marginTop: 6 }}>
+                We extract key technical &amp; role terminology and match them against your resume syntax.
               </p>
             </div>
 
-            <button className="btn-area-cta" style={{ width: "100%", justifyContent: "center", padding: "12px", fontSize: "0.9rem", marginTop: 8 }} onClick={analyze} disabled={loading}>
+            <button className="btn-area-cta" style={{ width: "100%", justifyContent: "center", padding: 12, fontSize: "0.9rem", marginTop: 8 }} onClick={analyze} disabled={loading}>
               <Target size={18} /> {loading ? "Evaluating Match…" : "Analyze Resume Match"}
             </button>
             {selectedId && (
-              <Link
-                to={`/builder/${selectedId}`}
-                className="btn btn-ghost btn-block"
-                style={{ marginTop: 10, borderRadius: "9999px", fontSize: "0.85rem", padding: "10px", justifyContent: "center" }}
-              >
+              <Link to={`/builder/${selectedId}`} className="btn btn-ghost btn-block" style={{ marginTop: 10, borderRadius: 9999, fontSize: "0.85rem", padding: 10, justifyContent: "center" }}>
                 <Pencil size={15} /> Edit this Resume in Builder
               </Link>
             )}
           </div>
 
           {/* Results Card */}
-          <div className="card card-pad" style={{ background: "#FFFFFF", border: "1px solid var(--border-light)", borderRadius: "20px", boxShadow: "0 4px 16px rgba(0,0,0,0.03)", padding: "28px" }}>
+          <div className="card card-pad" style={{ background: "#FFFFFF", border: "1px solid var(--border-light)", borderRadius: 20, boxShadow: "0 4px 16px rgba(0,0,0,0.03)", padding: 28 }}>
             {!result ? (
               <div className="empty" style={{ padding: "40px 10px" }}>
                 <Sparkles size={40} />
@@ -183,35 +199,20 @@ export default function Analyzer() {
                 <p>Pick a resume, paste a job description, and hit Analyze.</p>
               </div>
             ) : (
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35 }}
-              >
-                {/* Score header */}
-                <div className="row" style={{ gap: 20, alignItems: "center" }}>
+              <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
+                <div style={{ display: "flex", gap: 20, alignItems: "center" }}>
                   <ScoreRing score={result.score} />
                   <div>
-                    <span
-                      className="rating-badge"
-                      style={{
-                        background: `${scoreColor(result.score)}22`,
-                        color: scoreColor(result.score),
-                      }}
-                    >
+                    <span className="rating-badge" style={{ background: `${scoreColor(result.score)}22`, color: scoreColor(result.score) }}>
                       {result.rating}
                     </span>
                     <p style={{ margin: "10px 0 0", color: "var(--text-soft)", fontSize: "0.9rem" }}>
-                      Matched <strong>{result.matchedKeywords.length}</strong> of{" "}
-                      <strong>{result.totalKeywords}</strong> key terms · {result.wordCount} words
+                      Matched <strong>{result.matchedKeywords.length}</strong> of <strong>{result.totalKeywords}</strong> key terms · {result.wordCount} words
                     </p>
                   </div>
                 </div>
 
-                {/* Breakdown */}
-                <h4 className="section-title" style={{ marginTop: 26 }}>
-                  Score breakdown
-                </h4>
+                <h4 className="section-title" style={{ marginTop: 26 }}>Score breakdown</h4>
                 {result.breakdown.map((b) => (
                   <div className="breakdown-row" key={b.key}>
                     <div className="br-head">
@@ -219,30 +220,11 @@ export default function Analyzer() {
                       <span style={{ color: scoreColor(b.score) }}>{b.score}%</span>
                     </div>
                     <div className="br-bar">
-                      <div
-                        className="br-fill"
-                        style={{ width: `${b.score}%`, background: scoreColor(b.score) }}
-                      />
+                      <div className="br-fill" style={{ width: `${b.score}%`, background: scoreColor(b.score) }} />
                     </div>
                     <div className="br-tip">{b.tip}</div>
                   </div>
                 ))}
-
-                {/* Keywords */}
-                <h4 className="section-title" style={{ marginTop: 22 }}>
-                  Matched keywords ({result.matchedKeywords.length})
-                </h4>
-                {result.matchedKeywords.length ? (
-                  <div className="keyword-cloud">
-                    {result.matchedKeywords.map((k) => (
-                      <span className="kw kw-match" key={k}>
-                        <Check size={12} /> {k}
-                      </span>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="br-tip">No overlap yet — add relevant keywords below.</p>
-                )}
 
                 {/* Critical Missing Skills Warning */}
                 {result.criticalMissing?.length > 0 && (
@@ -250,60 +232,18 @@ export default function Analyzer() {
                     <h4 className="section-title" style={{ color: "#dc2626" }}>
                       <AlertTriangle size={14} style={{ verticalAlign: "-2px" }} /> Critical Missing Requirements ({result.criticalMissing.length})
                     </h4>
-                    <p className="br-tip" style={{ marginBottom: 8, color: "#991b1b" }}>
-                      These skills are explicitly listed as required in the job posting:
-                    </p>
-                    <div className="keyword-cloud">
-                      {result.criticalMissing.map((k) => (
-                        <span
-                          className="kw kw-miss clickable-kw"
-                          key={k}
-                          onClick={() => copyKeyword(k)}
-                          title="Click to copy keyword"
-                          style={{ background: "#fee2e2", borderColor: "#fca5a5", color: "#991b1b" }}
-                        >
-                          <X size={12} /> {k} <Copy size={11} style={{ marginLeft: 2 }} />
-                        </span>
-                      ))}
-                    </div>
+                    <p className="br-tip" style={{ marginBottom: 8, color: "#991b1b" }}>Explicitly required in the job posting:</p>
+                    <KeywordCloud items={result.criticalMissing} isMatch={false} onCopy={copyKeyword} critical />
                   </div>
                 )}
 
-                {/* Keywords */}
-                <h4 className="section-title" style={{ marginTop: 22 }}>
-                  Matched keywords ({result.matchedKeywords.length})
-                </h4>
-                {result.matchedKeywords.length ? (
-                  <div className="keyword-cloud">
-                    {result.matchedKeywords.map((k) => (
-                      <span className="kw kw-match" key={k}>
-                        <Check size={12} /> {k}
-                      </span>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="br-tip">No overlap yet — add relevant keywords below.</p>
-                )}
+                <h4 className="section-title" style={{ marginTop: 22 }}>Matched keywords ({result.matchedKeywords.length})</h4>
+                <KeywordCloud items={result.matchedKeywords} isMatch={true} />
 
                 <h4 className="section-title" style={{ marginTop: 18 }}>
                   Missing keywords ({result.missingKeywords.length}) <small style={{ textTransform: "none", fontWeight: "normal" }}>(Click to copy)</small>
                 </h4>
-                {result.missingKeywords.length ? (
-                  <div className="keyword-cloud">
-                    {result.missingKeywords.map((k) => (
-                      <span
-                        className="kw kw-miss clickable-kw"
-                        key={k}
-                        onClick={() => copyKeyword(k)}
-                        title="Click to copy keyword"
-                      >
-                        <X size={12} /> {k} <Copy size={11} style={{ marginLeft: 2 }} />
-                      </span>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="br-tip">Great — you covered the key terms.</p>
-                )}
+                <KeywordCloud items={result.missingKeywords} isMatch={false} onCopy={copyKeyword} />
 
                 {/* Weak Bullets Warning */}
                 {result.weakBullets?.length > 0 && (
@@ -311,13 +251,9 @@ export default function Analyzer() {
                     <h4 className="section-title" style={{ color: "#d97706" }}>
                       <AlertTriangle size={14} style={{ verticalAlign: "-2px" }} /> Weak Achievement Bullets
                     </h4>
-                    <p className="br-tip" style={{ marginBottom: 8 }}>
-                      These bullets don't start with strong action verbs (Led, Built, Engineered, Reduced):
-                    </p>
+                    <p className="br-tip" style={{ marginBottom: 8 }}>These bullets don't start with strong action verbs:</p>
                     <ul className="weak-bullets-list">
-                      {result.weakBullets.map((wb, idx) => (
-                        <li key={idx}>"{wb}"</li>
-                      ))}
+                      {result.weakBullets.map((wb, idx) => (<li key={idx}>"{wb}"</li>))}
                     </ul>
                   </div>
                 )}
@@ -327,26 +263,17 @@ export default function Analyzer() {
                   <div className="grid-2" style={{ marginTop: 22 }}>
                     {result.strengths?.length > 0 && (
                       <div className="card-pad" style={{ padding: 14, background: "#f0fdf4", border: "1px solid #bbf7d0", borderRadius: 8 }}>
-                        <h4 className="section-title" style={{ color: "#16a34a", marginBottom: 6 }}>
-                          <Check size={14} style={{ verticalAlign: "-2px" }} /> Key Strengths
-                        </h4>
+                        <h4 className="section-title" style={{ color: "#16a34a", marginBottom: 6 }}><Check size={14} style={{ verticalAlign: "-2px" }} /> Key Strengths</h4>
                         <ul style={{ paddingLeft: 16, margin: 0, fontSize: "0.82rem", color: "#15803d" }}>
-                          {result.strengths.map((st, i) => (
-                            <li key={i}>{st}</li>
-                          ))}
+                          {result.strengths.map((st, i) => (<li key={i}>{st}</li>))}
                         </ul>
                       </div>
                     )}
-
                     {result.weaknesses?.length > 0 && (
                       <div className="card-pad" style={{ padding: 14, background: "#fffbeb", border: "1px solid #fef3c7", borderRadius: 8 }}>
-                        <h4 className="section-title" style={{ color: "#d97706", marginBottom: 6 }}>
-                          <AlertTriangle size={14} style={{ verticalAlign: "-2px" }} /> Key Gaps
-                        </h4>
+                        <h4 className="section-title" style={{ color: "#d97706", marginBottom: 6 }}><AlertTriangle size={14} style={{ verticalAlign: "-2px" }} /> Key Gaps</h4>
                         <ul style={{ paddingLeft: 16, margin: 0, fontSize: "0.82rem", color: "#b45309" }}>
-                          {result.weaknesses.map((wk, i) => (
-                            <li key={i}>{wk}</li>
-                          ))}
+                          {result.weaknesses.map((wk, i) => (<li key={i}>{wk}</li>))}
                         </ul>
                       </div>
                     )}
@@ -363,7 +290,6 @@ export default function Analyzer() {
                     <span>{s.text}</span>
                   </div>
                 ))}
-
               </motion.div>
             )}
           </div>
@@ -372,4 +298,3 @@ export default function Analyzer() {
     </div>
   );
 }
-

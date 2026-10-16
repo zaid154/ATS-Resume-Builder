@@ -17,7 +17,7 @@ export function contactList(p = {}) {
     p.location,
     cleanLink(p.website),
     cleanLink(p.linkedin),
-    cleanLink(p.github)
+    cleanLink(p.github),
   ].filter(Boolean);
 }
 
@@ -25,7 +25,19 @@ export function hasArr(a) {
   return Array.isArray(a) && a.length > 0;
 }
 
-// Renders a work / project / education section with a generic item shape.
+export function isDocEmpty(data = {}) {
+  const p = data.personal || {};
+  return (
+    !p.summary &&
+    !hasArr(data.experience) &&
+    !hasArr(data.projects) &&
+    !hasArr(data.education) &&
+    !hasArr(data.skills) &&
+    !hasArr(data.certifications) &&
+    !hasArr(data.languages)
+  );
+}
+
 export function Bullets({ items }) {
   const clean = (items || []).filter((b) => b && b.trim());
   if (!clean.length) return null;
@@ -61,4 +73,3 @@ export function EmptyDocGuide() {
     </div>
   );
 }
-

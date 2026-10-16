@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import {
@@ -35,6 +35,33 @@ const BLANK = {
   certifications: { name: "", issuer: "", date: "" },
 };
 
+function ResumeCanvas({ data, scale = 0.7, shadow = "0 10px 30px rgba(0, 0, 0, 0.12)" }) {
+  return (
+    <div
+      style={{
+        width: `${Math.round(780 * scale)}px`,
+        height: `${Math.round(1040 * scale)}px`,
+        position: "relative",
+        margin: "0 auto",
+        flexShrink: 0,
+      }}
+    >
+      <div
+        style={{
+          width: "780px",
+          transformOrigin: "top left",
+          transform: `scale(${scale})`,
+          boxShadow: shadow,
+          background: "#ffffff",
+          borderRadius: 4,
+        }}
+      >
+        <ResumePreview data={data} />
+      </div>
+    </div>
+  );
+}
+
 export default function Builder() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -58,66 +85,15 @@ export default function Builder() {
     let alive = true;
     api
       .get(`/resumes/${id}`)
-      .then((res) => {
-        if (alive) setData(res.data.resume);
-      })
+      .then((res) => { if (alive) setData(res.data.resume); })
       .catch((err) => {
         toast.error(apiError(err, "Resume not found"));
         navigate("/dashboard");
       });
-    return () => {
-      alive = false;
-    };
+    return () => { alive = false; };
   }, [id, navigate]);
 
-  // Debounced autosave
-  useEffect(() => {
-    if (!data) return;
-    if (skipSave.current) {
-      skipSave.current = false;
-      return;
-    }
-    setSaveState("dirty");
-    const t = setTimeout(() => save(data), 1100);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data]);
-
-  // Warn on unsaved changes
-  useEffect(() => {
-    const handler = (e) => {
-      if (saveState !== "saved") {
-        e.preventDefault();
-        e.returnValue = "";
-      }
-    };
-    window.addEventListener("beforeunload", handler);
-    return () => window.removeEventListener("beforeunload", handler);
-  }, [saveState]);
-
-  // Production keyboard shortcuts (Ctrl+S / Cmd+S to save, Ctrl+P to export, Esc to dismiss modal)
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
-        e.preventDefault();
-        if (data) {
-          save(data);
-          toast.success("Resume saved (Ctrl+S)");
-        }
-      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p") {
-        e.preventDefault();
-        if (data) {
-          exportPDF();
-        }
-      } else if (e.key === "Escape") {
-        setShowTemplateModal(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [data]);
-
-  const save = async (snapshot) => {
+  const save = useCallback(async (snapshot) => {
     setSaveState("saving");
     try {
       const currentScore = computeLiveScore(snapshot).score;
@@ -129,12 +105,55 @@ export default function Builder() {
       toast.error(apiError(err, "Save failed"));
       setSaveState("dirty");
     }
-  };
+  }, [id]);
 
-  // State update helpers
+  // Autosave
+  useEffect(() => {
+    if (!data) return;
+    if (skipSave.current) { skipSave.current = false; return; }
+    setSaveState("dirty");
+    const t = setTimeout(() => save(data), 1100);
+    return () => clearTimeout(t);
+  }, [data, save]);
+
+  // Warn on unsaved changes
+  useEffect(() => {
+    const handler = (e) => {
+      if (saveState !== "saved") { e.preventDefault(); e.returnValue = ""; }
+    };
+    window.addEventListener("beforeunload", handler);
+    return () => window.removeEventListener("beforeunload", handler);
+  }, [saveState]);
+
+  const exportPDF = useCallback(() => {
+    if (!data) return;
+    const prev = document.title;
+    document.title = data.title || "resume";
+    window.print();
+    setTimeout(() => { document.title = prev; }, 600);
+  }, [data]);
+
+  // Keyboard shortcuts (Ctrl+S, Ctrl+P, Esc)
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        if (data) { save(data); toast.success("Resume saved (Ctrl+S)"); }
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p") {
+        e.preventDefault();
+        exportPDF();
+      } else if (e.key === "Escape") {
+        setShowTemplateModal(false);
+        setFullPreview(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [data, save, exportPDF]);
+
+  // Update helpers
   const patch = (partial) => setData((d) => ({ ...d, ...partial }));
-  const setPersonal = (key, val) =>
-    setData((d) => ({ ...d, personal: { ...d.personal, [key]: val } }));
+  const setPersonal = (key, val) => setData((d) => ({ ...d, personal: { ...d.personal, [key]: val } }));
 
   const setItem = (section, index, key, val) =>
     setData((d) => {
@@ -149,17 +168,15 @@ export default function Builder() {
   const removeItem = (section, index) =>
     setData((d) => ({ ...d, [section]: d[section].filter((_, i) => i !== index) }));
 
-  const moveItem = (section, index, direction) => {
+  const moveItem = (section, index, dir) =>
     setData((d) => {
       const list = [...d[section]];
-      const targetIndex = index + direction;
-      if (targetIndex < 0 || targetIndex >= list.length) return d;
-      const temp = list[index];
-      list[index] = list[targetIndex];
-      list[targetIndex] = temp;
+      const target = index + dir;
+      if (target < 0 || target >= list.length) return d;
+      const [moved] = list.splice(index, 1);
+      list.splice(target, 0, moved);
       return { ...d, [section]: list };
     });
-  };
 
   const setBullet = (ei, bi, val) =>
     setData((d) => {
@@ -184,17 +201,9 @@ export default function Builder() {
       return { ...d, experience: exp };
     });
 
-  const exportPDF = () => {
-    const prev = document.title;
-    document.title = data.title || "resume";
-    window.print();
-    setTimeout(() => (document.title = prev), 600);
-  };
-
   const exportJSON = () => {
     if (!data) return;
-    const jsonStr = JSON.stringify(data, null, 2);
-    const blob = new Blob([jsonStr], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -212,19 +221,19 @@ export default function Builder() {
       try {
         const parsed = JSON.parse(event.target.result);
         if (!parsed || typeof parsed !== "object") throw new Error("Invalid structure");
-        const importedData = {
-          title: parsed.title || data.title || "Imported Resume",
-          template: parsed.template || data.template || "modern",
-          accent: parsed.accent || data.accent || "#2563eb",
-          personal: parsed.personal || data.personal,
-          experience: Array.isArray(parsed.experience) ? parsed.experience : data.experience,
-          education: Array.isArray(parsed.education) ? parsed.education : data.education,
-          skills: Array.isArray(parsed.skills) ? parsed.skills : data.skills,
-          projects: Array.isArray(parsed.projects) ? parsed.projects : data.projects,
-          certifications: Array.isArray(parsed.certifications) ? parsed.certifications : data.certifications,
-          languages: Array.isArray(parsed.languages) ? parsed.languages : data.languages,
-        };
-        setData((prev) => ({ ...prev, ...importedData }));
+        setData((prev) => ({
+          ...prev,
+          title: parsed.title || prev.title,
+          template: parsed.template || prev.template,
+          accent: parsed.accent || prev.accent,
+          personal: parsed.personal || prev.personal,
+          experience: Array.isArray(parsed.experience) ? parsed.experience : prev.experience,
+          education: Array.isArray(parsed.education) ? parsed.education : prev.education,
+          skills: Array.isArray(parsed.skills) ? parsed.skills : prev.skills,
+          projects: Array.isArray(parsed.projects) ? parsed.projects : prev.projects,
+          certifications: Array.isArray(parsed.certifications) ? parsed.certifications : prev.certifications,
+          languages: Array.isArray(parsed.languages) ? parsed.languages : prev.languages,
+        }));
         toast.success("Resume data imported successfully!");
       } catch (err) {
         toast.error(`Import failed: ${err.message || "Invalid JSON"}`);
@@ -236,46 +245,17 @@ export default function Builder() {
 
   const copyPlainText = () => {
     if (!data) return;
-    let text = `${data.personal?.fullName || "Name"}\n`;
-    if (data.personal?.jobTitle) text += `${data.personal.jobTitle}\n`;
-    const contacts = [
-      data.personal?.email,
-      data.personal?.phone,
-      data.personal?.location,
-      data.personal?.website,
-      data.personal?.linkedin,
-      data.personal?.github,
-    ].filter(Boolean);
-    if (contacts.length) text += `${contacts.join(" | ")}\n`;
-    if (data.personal?.summary) text += `\nSUMMARY:\n${data.personal.summary}\n`;
-
-    if (data.experience?.length) {
-      text += `\nEXPERIENCE:\n`;
-      data.experience.forEach((e) => {
-        text += `${e.role || "Role"} - ${e.company || "Company"} (${e.startDate || ""} ${
-          e.current ? "Present" : e.endDate || ""
-        })\n`;
-        if (e.location) text += `${e.location}\n`;
-        (e.bullets || []).forEach((b) => {
-          if (b.trim()) text += `• ${b}\n`;
-        });
-        text += `\n`;
-      });
-    }
-
-    if (data.education?.length) {
-      text += `EDUCATION:\n`;
-      data.education.forEach((e) => {
-        text += `${e.degree || "Degree"} in ${e.field || "Field"} - ${e.school || ""}\n`;
-      });
-      text += `\n`;
-    }
-
-    if (data.skills?.length) {
-      text += `SKILLS:\n${data.skills.join(", ")}\n`;
-    }
-
-    navigator.clipboard.writeText(text);
+    const p = data.personal || {};
+    const lines = [
+      p.fullName,
+      p.jobTitle,
+      [p.email, p.phone, p.location, p.website, p.linkedin, p.github].filter(Boolean).join(" | "),
+      p.summary ? `\nSUMMARY:\n${p.summary}` : "",
+      data.experience?.length ? `\nEXPERIENCE:\n` + data.experience.map((e) => `${e.role || ""} - ${e.company || ""} (${e.startDate || ""} - ${e.current ? "Present" : e.endDate || ""})\n` + (e.bullets || []).filter(Boolean).map((b) => `• ${b}`).join("\n")).join("\n\n") : "",
+      data.education?.length ? `\nEDUCATION:\n` + data.education.map((ed) => `${ed.degree || ""} in ${ed.field || ""} - ${ed.school || ""}`).join("\n") : "",
+      data.skills?.length ? `\nSKILLS:\n${data.skills.join(", ")}` : "",
+    ].filter(Boolean).join("\n");
+    navigator.clipboard.writeText(lines);
     toast.success("Plain text resume copied to clipboard!");
   };
 
@@ -297,8 +277,7 @@ export default function Builder() {
 
   const switchToPreview = () => {
     if (typeof window !== "undefined" && window.innerWidth <= 640 && zoom > 0.45) {
-      const avail = window.innerWidth - 32;
-      setZoom(Math.min(0.44, Math.max(0.35, Math.floor((avail / 780) * 100) / 100)));
+      handleFit();
     }
     setMobileTab("preview");
   };
@@ -306,11 +285,7 @@ export default function Builder() {
   const liveStats = data ? computeLiveScore(data) : { score: 0, label: "Empty", typos: 0 };
 
   if (!data) {
-    return (
-      <div className="app-loader">
-        <div className="spinner" />
-      </div>
-    );
+    return <div className="app-loader"><div className="spinner" /></div>;
   }
 
   return (
@@ -334,39 +309,23 @@ export default function Builder() {
         isOpen={showTemplateModal}
         onClose={() => setShowTemplateModal(false)}
         selectedTemplate={data?.template}
-        onSelect={(tId) => {
-          patch({ template: tId });
-          toast.success("Template changed");
-        }}
+        onSelect={(tId) => { patch({ template: tId }); toast.success("Template changed"); }}
       />
 
       {/* Mobile Tab Switcher */}
       <div className="builder-mobile-tabs">
-        <button
-          type="button"
-          className={`builder-tab-btn ${mobileTab === "edit" ? "active" : ""}`}
-          onClick={() => setMobileTab("edit")}
-        >
-          <Pencil size={13} />
-          <span>Editor</span>
+        <button type="button" className={`builder-tab-btn ${mobileTab === "edit" ? "active" : ""}`} onClick={() => setMobileTab("edit")}>
+          <Pencil size={13} /> <span>Editor</span>
         </button>
-        <button
-          type="button"
-          className={`builder-tab-btn ${mobileTab === "preview" ? "active" : ""}`}
-          onClick={switchToPreview}
-        >
-          <Eye size={13} />
-          <span>Preview ({liveStats.score}%)</span>
+        <button type="button" className={`builder-tab-btn ${mobileTab === "preview" ? "active" : ""}`} onClick={switchToPreview}>
+          <Eye size={13} /> <span>Preview ({liveStats.score}%)</span>
         </button>
       </div>
 
       <div className="builder-body">
         {/* Editor Panel */}
         <div className={`editor-scroll-panel ${mobileTab === "edit" ? "mobile-active" : "mobile-hidden"}`}>
-          <PersonalSection
-            personal={data.personal}
-            onChange={setPersonal}
-          />
+          <PersonalSection personal={data.personal} onChange={setPersonal} />
 
           <ExperienceSection
             items={data.experience}
@@ -425,107 +384,39 @@ export default function Builder() {
         <div className={`preview-sticky-panel ${mobileTab === "preview" ? "mobile-active" : "mobile-hidden"}`}>
           <div className="preview-controls">
             <div className="preview-controls-left">
-              <span className="pv-label">
-                <Eye size={14} /> Live Canvas
-              </span>
-              <button
-                type="button"
-                className="btn-template-select-trigger"
-                onClick={() => setShowTemplateModal(true)}
-                title="Choose Resume Template"
-              >
+              <span className="pv-label"><Eye size={14} /> Live Canvas</span>
+              <button type="button" className="btn-template-select-trigger" onClick={() => setShowTemplateModal(true)} title="Choose Resume Template">
                 <Palette size={13} style={{ color: "var(--primary)", flexShrink: 0 }} />
-                <span className="btn-template-name">
-                  {TEMPLATES.find((t) => t.id === data.template)?.name || "Modern Corporate"}
-                </span>
+                <span className="btn-template-name">{TEMPLATES.find((t) => t.id === data.template)?.name || "Modern Corporate"}</span>
                 <ChevronDown size={12} style={{ opacity: 0.6, flexShrink: 0 }} />
               </button>
-              <span className="pv-page-badge">
-                <FileText size={12} /> 1 Page A4
-              </span>
+              <span className="pv-page-badge"><FileText size={12} /> 1 Page A4</span>
             </div>
 
             <div className="preview-controls-right">
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                style={{ padding: "3px 7px" }}
-                onClick={() => setZoom((z) => Math.max(0.35, Math.round((z - 0.05) * 100) / 100))}
-                title="Zoom out"
-              >
+              <button type="button" className="btn btn-ghost btn-sm" style={{ padding: "3px 7px" }} onClick={() => setZoom((z) => Math.max(0.35, Math.round((z - 0.05) * 100) / 100))} title="Zoom out">
                 <ZoomOut size={13} />
               </button>
               <span className="zoom-val">{Math.round(zoom * 100)}%</span>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                style={{ padding: "3px 7px" }}
-                onClick={() => setZoom((z) => Math.min(1.2, Math.round((z + 0.05) * 100) / 100))}
-                title="Zoom in"
-              >
+              <button type="button" className="btn btn-ghost btn-sm" style={{ padding: "3px 7px" }} onClick={() => setZoom((z) => Math.min(1.2, Math.round((z + 0.05) * 100) / 100))} title="Zoom in">
                 <ZoomIn size={13} />
               </button>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                style={{ padding: "3px 8px", fontSize: "0.75rem" }}
-                onClick={handleFit}
-                title="Fit to screen"
-              >
-                Fit
-              </button>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                style={{ padding: "3px 7px" }}
-                onClick={() => setFullPreview(true)}
-                title="Full screen view"
-              >
+              <button type="button" className="btn btn-ghost btn-sm" style={{ padding: "3px 8px", fontSize: "0.75rem" }} onClick={handleFit} title="Fit to screen">Fit</button>
+              <button type="button" className="btn btn-ghost btn-sm" style={{ padding: "3px 7px" }} onClick={() => setFullPreview(true)} title="Full screen view">
                 <Maximize2 size={13} />
               </button>
             </div>
           </div>
 
           <div className="preview-frame">
-            <div
-              className="preview-scaler-wrapper"
-              style={{
-                width: `${Math.round(780 * zoom)}px`,
-                height: `${Math.round(1040 * zoom)}px`,
-                position: "relative",
-                margin: "0 auto",
-                flexShrink: 0,
-              }}
-            >
-              <div
-                className="preview-scaler-inner"
-                style={{
-                  width: "780px",
-                  transformOrigin: "top left",
-                  transform: `scale(${zoom})`,
-                  boxShadow: "0 10px 30px rgba(0, 0, 0, 0.12)",
-                  background: "#ffffff",
-                  borderRadius: 4,
-                }}
-              >
-                <ResumePreview data={data} />
-              </div>
-            </div>
+            <ResumeCanvas data={data} scale={zoom} />
           </div>
         </div>
       </div>
 
-      {/* Mobile Floating Action Button */}
       {mobileTab === "edit" && (
-        <button
-          type="button"
-          className="mobile-preview-fab"
-          onClick={switchToPreview}
-          title="View Live Resume Preview"
-        >
-          <Eye size={16} />
-          <span>Preview PDF</span>
-          <span className="fab-score-tag">{liveStats.score}%</span>
+        <button type="button" className="mobile-preview-fab" onClick={switchToPreview} title="View Live Resume Preview">
+          <Eye size={16} /> <span>Preview PDF</span> <span className="fab-score-tag">{liveStats.score}%</span>
         </button>
       )}
 
@@ -533,61 +424,25 @@ export default function Builder() {
       {fullPreview && (
         <div className="fullscreen-modal-backdrop" onClick={() => setFullPreview(false)}>
           <div className="fullscreen-modal-head" onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, overflow: "hidden" }}>
-              <Eye size={17} color="#A3E635" style={{ flexShrink: 0 }} />
-              <span style={{ fontSize: "0.9rem", fontWeight: 700, color: "#FFFFFF", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                Resume Preview
-              </span>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <Eye size={17} color="#A3E635" />
+              <span style={{ fontSize: "0.9rem", fontWeight: 700, color: "#FFFFFF" }}>Resume Preview</span>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
-              <button 
-                type="button"
-                className="btn btn-primary btn-sm" 
-                onClick={exportPDF}
-                style={{ padding: "6px 10px", fontSize: "0.78rem", background: "var(--primary)", display: "inline-flex", alignItems: "center", gap: 5, borderRadius: "8px", whiteSpace: "nowrap" }}
-              >
+            <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <button type="button" className="btn btn-primary btn-sm" onClick={exportPDF} style={{ padding: "6px 10px", fontSize: "0.78rem" }}>
                 <Download size={13} /> <span>PDF</span>
               </button>
-              <button 
-                type="button"
-                className="btn btn-ghost btn-sm" 
-                onClick={() => setFullPreview(false)}
-                style={{ color: "#FFFFFF", borderColor: "rgba(255,255,255,0.25)", padding: "6px 10px", background: "rgba(255,255,255,0.1)", display: "inline-flex", alignItems: "center", gap: 4, borderRadius: "8px", whiteSpace: "nowrap" }}
-              >
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => setFullPreview(false)} style={{ color: "#FFFFFF", padding: "6px 10px" }}>
                 <X size={14} /> <span>Close</span>
               </button>
             </div>
           </div>
           <div className="fullscreen-modal-body" onClick={(e) => e.stopPropagation()}>
-            {(() => {
-              const modalScale = typeof window !== "undefined" && window.innerWidth <= 640 
-                ? Math.min(0.44, Math.max(0.35, (window.innerWidth - 32) / 780))
-                : 0.85;
-              return (
-                <div
-                  style={{
-                    width: `${Math.round(780 * modalScale)}px`,
-                    height: `${Math.round(1040 * modalScale)}px`,
-                    position: "relative",
-                    margin: "0 auto",
-                    flexShrink: 0,
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "780px",
-                      transformOrigin: "top left",
-                      transform: `scale(${modalScale})`,
-                      boxShadow: "0 12px 40px rgba(0, 0, 0, 0.5)",
-                      background: "#ffffff",
-                      borderRadius: 4,
-                    }}
-                  >
-                    <ResumePreview data={data} />
-                  </div>
-                </div>
-              );
-            })()}
+            <ResumeCanvas
+              data={data}
+              scale={typeof window !== "undefined" && window.innerWidth <= 640 ? Math.min(0.44, Math.max(0.35, (window.innerWidth - 32) / 780)) : 0.85}
+              shadow="0 12px 40px rgba(0, 0, 0, 0.5)"
+            />
           </div>
         </div>
       )}

@@ -1,5 +1,5 @@
-import { Briefcase, ChevronUp, ChevronDown, Trash2, Plus } from "lucide-react";
-import Section from "./Section.jsx";
+import { Briefcase, Trash2, Plus } from "lucide-react";
+import Section, { ItemHeader } from "./Section.jsx";
 
 export default function ExperienceSection({
   items = [],
@@ -15,37 +15,13 @@ export default function ExperienceSection({
     <Section icon={Briefcase} title="Experience" count={items.length}>
       {items.map((e, i) => (
         <div className="item-block" key={i}>
-          <div className="item-head">
-            <span>Experience {i + 1}</span>
-            <div className="row" style={{ gap: 4 }}>
-              <button
-                className="icon-btn"
-                type="button"
-                onClick={() => onMoveItem(i, -1)}
-                disabled={i === 0}
-                title="Move up"
-              >
-                <ChevronUp size={15} />
-              </button>
-              <button
-                className="icon-btn"
-                type="button"
-                onClick={() => onMoveItem(i, 1)}
-                disabled={i === items.length - 1}
-                title="Move down"
-              >
-                <ChevronDown size={15} />
-              </button>
-              <button
-                className="icon-btn"
-                type="button"
-                onClick={() => onRemoveItem(i)}
-                title="Remove"
-              >
-                <Trash2 size={15} />
-              </button>
-            </div>
-          </div>
+          <ItemHeader
+            title={`Experience ${i + 1}`}
+            index={i}
+            total={items.length}
+            onMove={onMoveItem}
+            onRemove={onRemoveItem}
+          />
           <div className="grid-2">
             <div className="field">
               <label>Role</label>

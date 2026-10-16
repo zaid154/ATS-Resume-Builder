@@ -4,15 +4,6 @@ export default function ModernTemplate({ data }) {
   const p = data.personal || {};
   const contacts = contactList(p);
 
-  const isDocEmpty =
-    !p.summary &&
-    !hasArr(data.experience) &&
-    !hasArr(data.projects) &&
-    !hasArr(data.education) &&
-    !hasArr(data.skills) &&
-    !hasArr(data.certifications) &&
-    !hasArr(data.languages);
-
   return (
     <div className="resume-doc tpl-modern">
       <header className="rd-header">
@@ -27,7 +18,7 @@ export default function ModernTemplate({ data }) {
         )}
       </header>
 
-      {isDocEmpty ? (
+      {isDocEmpty(data) ? (
         <EmptyDocGuide />
       ) : (
         <>

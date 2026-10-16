@@ -4,13 +4,6 @@ export default function TimelineTemplate({ data }) {
   const p = data.personal || {};
   const contacts = contactList(p);
 
-  const isDocEmpty =
-    !p.summary &&
-    !hasArr(data.experience) &&
-    !hasArr(data.projects) &&
-    !hasArr(data.education) &&
-    !hasArr(data.skills);
-
   return (
     <div className="resume-doc tpl-timeline">
       <header className="rd-header">
@@ -25,7 +18,7 @@ export default function TimelineTemplate({ data }) {
         )}
       </header>
 
-      {isDocEmpty ? (
+      {isDocEmpty(data) ? (
         <EmptyDocGuide />
       ) : (
         <>
