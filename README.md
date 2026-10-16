@@ -1,89 +1,126 @@
 # ATS Resume Builder & Analyzer
 
-A full-stack MERN application for building ATS-friendly resumes, scoring them against real job descriptions, identifying missing keywords, and exporting clean, parser-friendly PDFs.
+[![Live Demo](https://img.shields.io/badge/Demo-Live%20Preview-brightgreen?style=for-the-badge&logo=vercel)](https://ats-resume-builder-umber.vercel.app/)
+[![React 18](https://img.shields.io/badge/React-18.x-blue?style=for-the-badge&logo=react)](https://react.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-18%2B-green?style=for-the-badge&logo=node.js)](https://nodejs.org/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-forestgreen?style=for-the-badge&logo=mongodb)](https://www.mongodb.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
-Built with React 18, Express, and MongoDB, featuring a clean editorial UI and an internal heuristic ATS scoring engine.
+A full-stack MERN application for crafting ATS-friendly resumes, scoring them against real job descriptions, identifying keyword gaps, and exporting clean, parser-compliant PDFs.
 
----
+Built with React 18, Node.js, Express, and MongoDB Atlas, featuring an editorial design system, an internal heuristic ATS scoring algorithm, and an administrative control suite.
 
-## Key Features
-
-- **16+ ATS-Optimized Templates**: Layouts for engineering, product, executive, creative, and consulting roles with single and two-column formats.
-- **Real-Time ATS Scoring Engine (0–100%)**: Evaluates keyword density, required vs. preferred skills, action verbs, measurable impact, and section completeness.
-- **Job Description Diagnostics**: Compares your resume against any job description to surface matched skills, missing terms, and recommended improvements.
-- **Interactive Resume Builder**: Drag-and-drop section ordering, rich bullet-point editing, real-time A4 document canvas with zoom controls, font switching, and auto-save.
-- **Text-Selectable Vectorized PDF Export**: Generates clean, parser-friendly PDFs that work with Workday, Taleo, Greenhouse, and Lever screeners.
-- **Authentication**: JWT-based authentication with bcrypt password hashing, session persistence, and token-based password reset workflows.
-- **Editorial Design System**: Crisp white canvas, high-contrast typography (Newsreader & Plus Jakarta Sans), and responsive layout.
+🔗 **Live Application**: [https://ats-resume-builder-umber.vercel.app/](https://ats-resume-builder-umber.vercel.app/)
 
 ---
 
-## Tech Stack
+## 🚀 Key Features
+
+### 📄 16+ ATS-Optimized Resume Templates
+- **Specialized Layouts**: Single and two-column templates tailored for Software Engineering, Product Management, Data Science, Executive Leadership, Creative Design, and Consulting roles.
+- **Parser-Friendly Structure**: Clean hierarchy, standard section headers, and semantic markup that reliably parse in Workday, Taleo, Greenhouse, and Lever.
+- **Customization**: Multiple typography pairings (Newsreader serif, Plus Jakarta Sans, Swiss sans-serif) and 8 curated accent colors.
+
+### 🎯 Live ATS Scoring Engine (0–100%)
+- **Real-Time Client Feedback**: Instant typo and keyboard-mash detection, action verb verification, and measurable impact checks as you type.
+- **JD Matching & Gap Analysis**: Paste any job description to evaluate keyword density, required vs. preferred skill alignment, and missing industry terms.
+- **Actionable Diagnostics**: Clear, specific recommendations on bullet point improvements, quantifiable metrics, and section completeness.
+
+### 🛠️ Interactive Resume Builder
+- **A4 Live Document Canvas**: Scaled real-time preview with zoom controls (60% to 120%), live word counter, and save state indicator.
+- **Drag-and-Drop Ordering**: Reorder experience, education, projects, and custom sections effortlessly.
+- **Productivity Shortcuts**:
+  - `Ctrl + S` / `Cmd + S` — Instant manual cloud save
+  - `Ctrl + P` / `Cmd + P` — Print or export to PDF
+  - `Esc` — Close full-screen preview or modal
+- **Text-Selectable Vector PDF Export**: Generates crisp, machine-readable PDFs without canvas blurring or OCR issues.
+- **Plain Text / Markdown Export**: Copy clean, unformatted text for quick pasting into standard job application portals.
+
+### 🛡️ Admin Dashboard (`/admin`)
+- **System Metrics**: Real-time user count, total resumes created, and platform-wide average ATS scores.
+- **User Management**: View registered candidates, role badges (`Admin` / `User`), registration dates, and account deletion.
+- **Global Theme Toggle Control**: Admin privilege to show or hide the user-facing dark/light mode toggle.
+
+### 🔐 Security & Authentication
+- **Secure Auth**: JWT-based session management with HttpOnly/Bearer tokens and Bcrypt password hashing.
+- **Forgot & Reset Password**: Token-based email recovery with expiration safeguards.
+- **Input Validation**: Zod schema validation across all backend endpoints and sanitized inputs.
+
+---
+
+## 🏗️ Architecture & Tech Stack
+
+```mermaid
+flowchart TD
+    Client["React 18 SPA (Vite)"] -->|"REST API / JSON"| Server["Node.js + Express API"]
+    Server -->|"Mongoose ODM"| Database[("MongoDB Atlas")]
+    Server -->|"Heuristic Parser"| ATS["ATS Scoring Engine"]
+    Server -->|"SMTP / Nodemailer"| Email["Password Reset Service"]
+```
 
 | Layer | Technologies |
 |---|---|
 | **Frontend** | React 18, Vite, React Router v6, Framer Motion, Lucide Icons, Axios, React Hot Toast |
-| **Styling** | Vanilla CSS Design System with CSS Variables |
+| **Styling** | Vanilla CSS Design System with CSS Custom Properties (Theme tokens) |
 | **Backend** | Node.js, Express.js, REST API Architecture |
 | **Database** | MongoDB Atlas, Mongoose ODM |
-| **Authentication** | JSON Web Tokens (JWT), Bcrypt.js password hashing |
-| **Validation & Security**| Zod schema validation, Helmet security headers, CORS |
-| **Email Service** | Nodemailer (SMTP / Brevo API integration for password reset) |
+| **Authentication** | JSON Web Tokens (JWT), Bcrypt.js |
+| **Validation & Security** | Zod schemas, Helmet security headers, CORS |
+| **Email Service** | Nodemailer (SMTP / transactional email) |
 
 ---
 
-## Repository Structure
+## 📂 Repository Structure
 
 ```
 ATS-Resume-Builder/
 ├── client/                     # Frontend React SPA (Vite)
-│   ├── public/                 # Static assets & icons
+│   ├── public/                 # Favicons and static assets
 │   └── src/
-│       ├── api/                # Axios API client & error handlers
-│       ├── components/         # Shared UI components
-│       │   ├── builder/        # Form blocks (Personal, Experience, Skills, etc.)
-│       │   ├── templates/      # 16+ ATS Resume Template definitions & CSS
-│       │   ├── Navbar.jsx      # Floating responsive navigation bar
-│       │   ├── Footer.jsx      # Full-width responsive footer
-│       │   └── ScoreRing.jsx   # Animated SVG ATS score gauge
-│       ├── context/            # AuthContext & global state
-│       ├── lib/                # ATS scoring helpers & default presets
+│       ├── api/                # Axios instance, interceptors & error handlers
+│       ├── components/         # Modular UI components
+│       │   ├── builder/        # Form editors (Personal, Experience, Education, Projects, etc.)
+│       │   ├── templates/      # 16+ ATS template renderers & helpers
+│       │   ├── AuthLayout.jsx  # Reusable split & single auth card wrapper
+│       │   ├── Navbar.jsx      # Sticky responsive navigation bar
+│       │   ├── Footer.jsx      # Multi-column footer
+│       │   └── ScoreRing.jsx   # Animated SVG ATS score ring gauge
+│       ├── context/            # AuthContext & global session state
+│       ├── lib/                # liveScore engine, presets, and constants
 │       ├── pages/              # Landing, Dashboard, Builder, Analyzer, Auth, Admin
-│       ├── App.jsx             # Route definitions & guards
-│       ├── index.css           # Global design tokens & editorial styling
-│       └── main.jsx            # React root mount
+│       ├── App.jsx             # Route definitions & protected route guards
+│       ├── index.css           # Global design system & theme variables
+│       └── main.jsx            # Application root entry
 │
 ├── server/                     # Backend API (Node.js & Express)
 │   └── src/
-│       ├── config/             # MongoDB connection configuration
-│       ├── controllers/        # Auth, Resume, ATS analysis controllers
-│       ├── middleware/         # Auth verification, rate limiting, error handlers
+│       ├── config/             # MongoDB connection setup
+│       ├── controllers/        # Auth, Resume, ATS analysis & Admin controllers
+│       ├── middleware/         # Auth verification, admin guard, rate limiters, error handler
 │       ├── models/             # Mongoose schemas (User, Resume)
-│       ├── routes/             # API routes (/api/auth, /api/resumes, /api/ats)
-│       ├── services/           # atsAnalyzer (Heuristic ATS scoring & JD parser)
+│       ├── routes/             # Express routers (auth, resumes, ats, admin)
+│       ├── services/           # atsAnalyzer (Deterministic scoring & JD parser)
 │       ├── utils/              # Email transporter & Zod schemas
-│       ├── seed.js             # Database seeder with demo resumes & users
-│       └── index.js            # Express server entry point
+│       ├── seed.js             # Database seeder with sample resumes & users
+│       └── index.js            # Server entry point
 │
-├── .env.example                # Example environment variables
+├── .env.example                # Template environment variables
 ├── package.json                # Monorepo root workspace scripts
 └── README.md                   # Project documentation
 ```
 
 ---
 
-## Getting Started
+## ⚙️ Getting Started
 
 ### Prerequisites
-
 - **Node.js**: v18.0.0 or higher
 - **npm**: v9.0.0 or higher
 - **MongoDB**: Local MongoDB instance or free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster
 
 ---
 
-### Step 1: Clone the Repository
-
+### 1. Clone the Repository
 ```bash
 git clone https://github.com/zaid154/ATS-Resume-Builder.git
 cd ATS-Resume-Builder
@@ -91,42 +128,35 @@ cd ATS-Resume-Builder
 
 ---
 
-### Step 2: Install Dependencies
-
-Install root, client, and server dependencies:
-
+### 2. Install Dependencies
+Install dependencies for root, client, and server in one command:
 ```bash
 npm run install:all
 ```
 
 ---
 
-### Step 3: Configure Environment Variables
-
+### 3. Configure Environment Variables
 Create a `.env` file in the root directory (or copy from `.env.example`):
-
 ```bash
 cp .env.example .env
 ```
 
-Fill in your configuration:
-
+Provide your values:
 ```env
 # Server Configuration
 PORT=5001
 NODE_ENV=development
 CLIENT_URL=http://localhost:3000
 
-# Database
-MONGO_URI=mongodb://127.0.0.1:27017/ats_resume
-# OR MongoDB Atlas URI:
-# MONGO_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/ats_resume?retryWrites=true&w=majority
+# Database (Local or MongoDB Atlas)
+MONGO_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/ats_resume?retryWrites=true&w=majority
 
 # Authentication
 JWT_SECRET=your_super_secret_jwt_key_min_32_characters
 JWT_EXPIRES=7d
 
-# Email / Password Reset (Optional for local dev)
+# Email Transporter (Optional for local testing, required for reset password)
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USER=your_email@gmail.com
@@ -136,20 +166,16 @@ SMTP_FROM="ATS Resume <no-reply@atsresume.com>"
 
 ---
 
-### Step 4: Seed Demo Data (Optional)
-
-Populate the database with pre-built resumes and sample users:
-
+### 4. Seed Sample Data (Optional)
+Populate the database with pre-built resumes, users, and admin accounts:
 ```bash
 npm run seed --prefix server
 ```
 
 ---
 
-### Step 5: Start Development Servers
-
-Run both the frontend (Vite) and backend (Express) concurrently:
-
+### 5. Run Development Servers
+Start both the Vite frontend client and Express backend server concurrently:
 ```bash
 npm run dev
 ```
@@ -159,78 +185,83 @@ npm run dev
 
 ---
 
-## API Reference
+## 📡 API Reference
 
 ### Authentication (`/api/auth`)
-
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
-| `POST` | `/api/auth/register` | Public | Register a new user account |
-| `POST` | `/api/auth/login` | Public | Login with email & password |
-| `GET` | `/api/auth/me` | Private | Get authenticated user profile |
-| `POST` | `/api/auth/forgot-password` | Public | Send password reset link via email |
-| `POST` | `/api/auth/reset-password/:token` | Public | Reset password with token |
+| `POST` | `/api/auth/register` | Public | Register a new user |
+| `POST` | `/api/auth/login` | Public | Login with email and password |
+| `GET` | `/api/auth/me` | Private | Retrieve authenticated user profile |
+| `POST` | `/api/auth/forgot-password` | Public | Trigger password reset email |
+| `POST` | `/api/auth/reset-password/:token` | Public | Set new password via token |
 
 ### Resumes (`/api/resumes`)
-
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
-| `GET` | `/api/resumes` | Private | Fetch all resumes for current user |
+| `GET` | `/api/resumes` | Private | List all resumes for current user |
 | `POST` | `/api/resumes` | Private | Create a new resume |
-| `GET` | `/api/resumes/:id` | Private | Retrieve a single resume by ID |
-| `PUT` | `/api/resumes/:id` | Private | Update resume content (Auto-save) |
+| `GET` | `/api/resumes/:id` | Private | Retrieve resume details by ID |
+| `PUT` | `/api/resumes/:id` | Private | Auto-save resume updates |
 | `POST` | `/api/resumes/:id/duplicate` | Private | Duplicate an existing resume |
 | `DELETE` | `/api/resumes/:id` | Private | Delete a resume |
 
 ### ATS Analysis (`/api/ats`)
-
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
 | `POST` | `/api/ats/analyze` | Private | Score resume against a Job Description (`{ resumeId, jobDescription }`) |
 
+### Admin Operations (`/api/admin`)
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `GET` | `/api/admin/stats` | Admin | Fetch system KPI metrics (users, resumes, avg score) |
+| `GET` | `/api/admin/users` | Admin | List all registered users with role and resume count |
+| `DELETE` | `/api/admin/users/:id` | Admin | Delete a user account and associated resumes |
+
 ---
 
-## ATS Scoring Engine
+## 📊 ATS Scoring Engine Formula
 
-The built-in ATS engine (`server/src/services/atsAnalyzer.js`) evaluates resumes using deterministic criteria:
+The heuristic engine (`server/src/services/atsAnalyzer.js`) calculates a score out of 100 based on industry screener heuristics:
 
 ```
 Total ATS Score (100%) =
-  ├── Keyword & Skill Alignment (40%)  → Normalized term matching & synonyms
-  ├── Measurable Impact (15%)          → Quantified metrics, % boosts, $ savings
-  ├── Section Completeness (15%)       → Experience, Skills, Education, Summary
-  ├── Action Verbs & Syntax (12%)      → Strong active verbs starting every bullet
-  ├── Contact Information (10%)        → Email, phone, location, LinkedIn/GitHub
-  └── Word Count & Density (8%)        → Optimal length (400–900 words)
+  ├── Keyword & Technical Skill Alignment (40%)  → Normalized token matching & synonyms
+  ├── Measurable Impact & Metrics (15%)          → Numbers, percentages, currency, multipliers
+  ├── Section Completeness (15%)                 → Experience, Skills, Education, Summary
+  ├── Action Verbs & Composition (12%)           → Decisive verbs starting every bullet
+  ├── Contact Information & Portfolio (10%)      → Email, phone, location, LinkedIn/GitHub
+  └── Word Count & Density (8%)                  → Optimal length range (400–900 words)
 ```
 
 ---
 
-## Production Deployment
+## 🚀 Production Deployment
 
-To create an optimized production build:
-
+### Build the Frontend
 ```bash
-# Build frontend bundle
 npm run build --prefix client
+```
+This generates a minified, tree-shaken static bundle in `client/dist`.
 
-# Start production server
+### Run Production Server
+```bash
 npm start --prefix server
 ```
 
-The compiled static assets in `client/dist` can be served directly by Express, Nginx, Vercel, or AWS S3/CloudFront.
+The app is pre-configured for seamless deployment on **Vercel** (frontend) and **Render / Railway / Heroku** (backend).
 
 ---
 
-## Author & Credits
+## 👤 Author
 
-- **Developer**: Mohd Zaid
-- **GitHub**: [@zaid154](https://github.com/zaid154)
-- **Portfolio**: [portfolio-zeta-drab-97.vercel.app](https://portfolio-zeta-drab-97.vercel.app/)
+**Mohd Zaid**  
+- **GitHub**: [@zaid154](https://github.com/zaid154)  
+- **Portfolio**: [portfolio-zeta-drab-97.vercel.app](https://portfolio-zeta-drab-97.vercel.app/)  
 - **Email**: [zaidm1323@gmail.com](mailto:zaidm1323@gmail.com)
 
 ---
 
-## License
+## 📄 License
 
 This project is licensed under the [MIT License](LICENSE).
