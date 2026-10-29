@@ -5,6 +5,14 @@ import mongoose from "mongoose";
 import { User } from "./models/User.js";
 import { Resume } from "./models/Resume.js";
 
+// ================================================================================
+// UNIVERSAL ADMIN CREDENTIALS ACROSS ALL PROJECTS:
+// --------------------------------------------------------------------------------
+// Primary Admin Email:    zaidm1323@gmail.com
+// Primary Admin Password: Zaid@9999201255
+// (Configured across all project seed scripts and environment configurations)
+// ================================================================================
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -23,11 +31,14 @@ async function seedDatabase() {
     await Resume.deleteMany({});
     console.log("[SEED] Cleared existing Users and Resumes collections.");
 
+    const adminEmail = process.env.ADMIN_EMAIL || "zaidm1323@gmail.com";
+    const adminPassword = process.env.ADMIN_PASSWORD || "Zaid@9999201255";
+
     // 1. Create Admin User (Mohd Zaid)
     const adminUser = await User.create({
       name: "Mohd Zaid (Admin)",
-      email: "zaidm1323@gmail.com",
-      password: "Zaid@9999201255",
+      email: adminEmail,
+      password: adminPassword,
       role: "admin",
     });
     console.log(`[SEED] Admin created: ${adminUser.email} (ID: ${adminUser._id})`);
@@ -155,13 +166,17 @@ async function seedDatabase() {
     console.log(`   - ${adminResume2.title} (Score: ${adminResume2.lastScore}%)`);
     console.log(`   - ${demoResume.title} (Score: ${demoResume.lastScore}%)`);
 
-    console.log("\n==========================================");
-    console.log("[SEED] Seeding completed successfully.");
-    console.log("==========================================");
-    console.log("Logins ready for testing:");
-    console.log("1. Admin: zaidm1323@gmail.com / 123456");
-    console.log("2. User:  demo@example.com / password123");
-    console.log("==========================================");
+    console.log("\n================================================================================");
+    console.log("UNIVERSAL ADMIN CREDENTIALS ACROSS ALL PROJECTS:");
+    console.log("--------------------------------------------------------------------------------");
+    console.log(`Primary Admin Email:    ${adminEmail}`);
+    console.log(`Primary Admin Password: ${adminPassword}`);
+    console.log("(Configured across all project seed scripts and environment configurations)");
+    console.log("================================================================================");
+    console.log("Demo Regular User Login:");
+    console.log("User Email:             demo@example.com");
+    console.log("User Password:          password123");
+    console.log("================================================================================\n");
 
     process.exit(0);
   } catch (error) {
