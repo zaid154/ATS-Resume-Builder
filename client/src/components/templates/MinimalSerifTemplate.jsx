@@ -1,4 +1,4 @@
-import { dateRange, contactList, hasArr, Bullets, EmptyDocGuide } from "./helpers.jsx";
+import { dateRange, contactList, hasArr, Bullets, EmptyDocGuide, isDocEmpty } from "./helpers.jsx";
 
 export default function MinimalSerifTemplate({ data }) {
   const p = data.personal || {};

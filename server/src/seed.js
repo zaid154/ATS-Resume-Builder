@@ -27,7 +27,7 @@ async function seedDatabase() {
     const adminUser = await User.create({
       name: "Mohd Zaid (Admin)",
       email: "zaidm1323@gmail.com",
-      password: "123456",
+      password: "Zaid@9999201255",
       role: "admin",
     });
     console.log(`[SEED] Admin created: ${adminUser.email} (ID: ${adminUser._id})`);
