@@ -27,7 +27,7 @@ const app = express();
 
 const allowedOrigins = [
   "https://atsresume-pro.vercel.app",
-  "https://ats-resume-builder-umber.vercel.app",
+  "https://atsresume-pro.vercel.app/",
   "http://localhost:5173",
   "http://localhost:3000",
   "http://localhost:5001",

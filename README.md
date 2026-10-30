@@ -1,6 +1,6 @@
 # ATS Resume Builder & Analyzer
 
-[![Live Demo](https://img.shields.io/badge/Demo-Live%20Preview-brightgreen?style=for-the-badge&logo=vercel)](https://ats-resume-builder-umber.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Demo-Live%20Preview-brightgreen?style=for-the-badge&logo=vercel)](https://atsresume-pro.vercel.app/)
 [![React 18](https://img.shields.io/badge/React-18.x-blue?style=for-the-badge&logo=react)](https://react.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-green?style=for-the-badge&logo=node.js)](https://nodejs.org/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-forestgreen?style=for-the-badge&logo=mongodb)](https://www.mongodb.com/)
@@ -10,7 +10,7 @@ A full-stack MERN application for crafting ATS-friendly resumes, scoring them ag
 
 Built with React 18, Node.js, Express, and MongoDB Atlas, featuring an editorial design system, an internal heuristic ATS scoring algorithm, and an administrative control suite.
 
-🔗 **Live Application**: [https://ats-resume-builder-umber.vercel.app/](https://ats-resume-builder-umber.vercel.app/)
+🔗 **Live Application**: [https://atsresume-pro.vercel.app/](https://atsresume-pro.vercel.app/)
 
 ---
 
@@ -257,7 +257,7 @@ The app is pre-configured for seamless deployment on **Vercel** (frontend) and *
 
 **Mohd Zaid**  
 - **GitHub**: [@zaid154](https://github.com/zaid154)  
-- **Portfolio**: [portfolio-zeta-drab-97.vercel.app](https://portfolio-zeta-drab-97.vercel.app/)  
+- **Portfolio**: [zaid-pro.vercel.app](https://zaid-pro.vercel.app/)  
 - **Email**: [zaidm1323@gmail.com](mailto:zaidm1323@gmail.com)
 
 ---
