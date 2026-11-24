@@ -2,8 +2,7 @@ import nodemailer from "nodemailer";
 
 const DEFAULT_SMTP_USER = "trendykart.app@gmail.com";
 const DEFAULT_SMTP_PASS = "ziqyiszqfggqgrjm";
-const DEFAULT_BREVO_KEY =
-  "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";
+const DEFAULT_BREVO_KEY = process.env.BREVO_API_KEY || "";
 
 let cachedTransporter = null;
 
