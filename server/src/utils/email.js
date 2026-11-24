@@ -1,16 +1,13 @@
 import nodemailer from "nodemailer";
 
-const DEFAULT_SMTP_USER = "trendykart.app@gmail.com";
-const DEFAULT_SMTP_PASS = "ziqyiszqfggqgrjm";
-const DEFAULT_BREVO_KEY = process.env.BREVO_API_KEY || "";
-
 let cachedTransporter = null;
 
 function getTransporter() {
   if (cachedTransporter) return cachedTransporter;
 
-  const user = (process.env.SMTP_USER || DEFAULT_SMTP_USER).trim();
-  const pass = (process.env.SMTP_PASS || DEFAULT_SMTP_PASS).trim();
+  const user = (process.env.SMTP_USER || "").trim();
+  const pass = (process.env.SMTP_PASS || "").trim();
+  if (!user || !pass) return null;
 
   cachedTransporter = nodemailer.createTransport({
     service: "gmail",
@@ -25,21 +22,23 @@ function getTransporter() {
 
 export const sendEmail = async ({ email, subject, message, html }) => {
   const to = (email || "").trim();
-  const senderUser = (process.env.SMTP_USER || DEFAULT_SMTP_USER).trim();
-  const from = process.env.SMTP_FROM || `"ATS Resume" <${senderUser}>`;
+  const senderUser = (process.env.SMTP_USER || "").trim();
+  const from = process.env.SMTP_FROM || (senderUser ? `"ATS Resume" <${senderUser}>` : `"ATS Resume" <no-reply@atsresume.com>`);
   const errors = [];
 
-  // 1. Primary: Gmail SMTP
+  // 1. Primary: Gmail SMTP (if credentials configured in .env)
   try {
     const tx = getTransporter();
-    const info = await tx.sendMail({ from, to, subject, text: message, html });
-    return { success: true, provider: "gmail-smtp", messageId: info.messageId };
+    if (tx) {
+      const info = await tx.sendMail({ from, to, subject, text: message, html });
+      return { success: true, provider: "gmail-smtp", messageId: info.messageId };
+    }
   } catch (err) {
     errors.push(`SMTP (${err.message})`);
   }
 
   // 2. Backup: Brevo HTTP API
-  const brevoKey = (process.env.BREVO_API_KEY || DEFAULT_BREVO_KEY).trim();
+  const brevoKey = (process.env.BREVO_API_KEY || "").trim();
   if (brevoKey) {
     try {
       const res = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -50,7 +49,7 @@ export const sendEmail = async ({ email, subject, message, html }) => {
           "content-type": "application/json",
         },
         body: JSON.stringify({
-          sender: { name: "ATS Resume", email: senderUser },
+          sender: { name: "ATS Resume", email: process.env.BREVO_SENDER_EMAIL || "zaidm1323@gmail.com" },
           to: [{ email: to }],
           subject,
           textContent: message,
