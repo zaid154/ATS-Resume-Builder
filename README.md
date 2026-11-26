@@ -102,7 +102,7 @@ ATS-Resume-Builder/
 │       ├── services/           # atsAnalyzer (Deterministic scoring & JD parser)
 │       ├── utils/              # Email transporter & Zod schemas
 │       ├── seed.js             # Database seeder with sample resumes & users
-│       └── index.js            # Server entry point
+│       └── server.js           # Server entry point
 │
 ├── .env.example                # Template environment variables
 ├── package.json                # Monorepo root workspace scripts
